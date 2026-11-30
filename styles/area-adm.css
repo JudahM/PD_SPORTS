@@ -772,7 +772,7 @@ select {
   }
 
   .product-card__image {
-    aspect-ratio: 460 / 220;
+    aspect-ratio: 260 / 220;
   }
 
   .product-card__content {
