@@ -15,6 +15,7 @@
   <!-- CSS -->
   <link rel="stylesheet" href="../Styles/global.css">
   <link rel="stylesheet" href="../Styles/area-adm.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700&display=swap" rel="stylesheet">
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -188,33 +189,37 @@
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="site-footer__content">
-      <nav class="footer-navigation" aria-label="Links do rodapé">
-        <section aria-labelledby="account-title">
-          <h2 id="account-title">Minha Conta</h2>
+  <footer class="rodape">
+    <div class="rodape-conteudo">
+      <section class="rodape-colunas" aria-label="Links do rodapé">
+        <nav aria-label="Minha Conta">
+          <h2>Minha Conta</h2>
           <ul>
-            <li><button type="button">Meus pedidos</button></li>
-            <li><button type="button">Meus dados</button></li>
-            <li><button type="button">Favoritos</button></li>
+            <li><a href="#">Meus pedidos</a></li>
+            <li><a href="area-adm.html">Meus dados</a></li>
+            <li><a href="#">Favoritos</a></li>
           </ul>
-        </section>
-        <section aria-labelledby="social-title">
-          <h2 id="social-title">Redes Sociais</h2>
+        </nav>
+
+        <nav aria-label="Redes Sociais">
+          <h2>Redes Sociais</h2>
           <ul>
-            <li><button type="button">Instagram</button></li>
-            <li><button type="button">Facebook</button></li>
-            <li><button type="button">YouTube</button></li>
+            <li><a href="#">Instagram</a></li>
+            <li><a href="#">Facebook</a></li>
+            <li><a href="#">YouTube</a></li>
           </ul>
-        </section>
-      </nav>
-      <section class="footer-legal" aria-labelledby="store-title">
-        <h2 id="store-title">LOJA ESPORTE</h2>
-        <p>© 2026 Loja Esporte. Todos os direitos reservados.</p>
-        <nav aria-label="Informações legais">
-          <button type="button">Privacidade</button>
-          <span aria-hidden="true"> · </span>
-          <button type="button">Termos de uso</button>
+        </nav>
+      </section>
+
+      <hr class="rodape-divisor">
+
+      <section class="rodape-base" aria-label="Informações da loja">
+        <p class="rodape-marca">LOJA ESPORTE</p>
+        <small>© 2026 Loja Esporte. Todos os direitos reservados.</small>
+        <nav class="links-legais" aria-label="Links legais">
+          <a href="#">Privacidade</a>
+          <span aria-hidden="true">·</span>
+          <a href="#">Termos de uso</a>
         </nav>
       </section>
     </div>

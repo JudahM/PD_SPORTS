@@ -10,7 +10,9 @@
 
   <script src="scripts/produtos-api.js" defer></script>
   <script src="scripts/imagens-produtos.js" defer></script>
-  <script src="scripts/exibir-produtos.js" defer></script>
+  <!-- Exibição dinâmica pausada na Home durante a validação visual.
+       <script src="scripts/exibir-produtos.js" defer></script> -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700&display=swap" rel="stylesheet">
 </head>
 
 <body data-pagina="home">
@@ -58,168 +60,201 @@
     </nav>
   </header>
 
-  <main class="container">
+  <main class="conteudo-home">
 
-    <!-- GRUPO 1: 4 CARDS DE CATEGORIAS (ESPORTES) -->
-    <section class="secao">
-      <h2 class="titulo-secao">Esportes</h2>
-      <div class="grid-4">
-        <article class="card">
-          <div class="card-img">
-            <img src="img/esporte-corrida.jpg" alt="Corrida">
-          </div>
-          <div class="card-conteudo">
+    <!-- BANNER PRINCIPAL -->
+    <section class="banner-principal" aria-labelledby="titulo-banner">
+      <h1 id="titulo-banner">Seu próximo desafio<br>começa aqui.</h1>
+      <p>Tudo para se movimentar, do treino ao dia a dia.</p>
+      <a class="btn-ver-produtos" href="Paginas/catalogo.html">Ver produtos</a>
+    </section>
+
+    <!-- CATEGORIAS POR ESPORTE -->
+    <section class="secao-home secao-esportes" aria-labelledby="titulo-esportes">
+      <h2 id="titulo-esportes" class="titulo-secao">Encontre seu esporte</h2>
+      <div class="grade-esportes">
+        <article class="card-esporte">
+          <a href="Paginas/catalogo.html?categoria=corrida">
+            <img src="Assets/Imagens/Banner/banner.jpg" alt="">
             <h3>Corrida</h3>
-            <p>Ver categoria</p>
-          </div>
+          </a>
         </article>
 
-        <article class="card">
-          <div class="card-img">
-            <img src="img/esporte-futebol.jpg" alt="Futebol">
-          </div>
-          <div class="card-conteudo">
+        <article class="card-esporte">
+          <a href="Paginas/catalogo.html?categoria=futebol">
+            <img src="Assets/Imagens/Home/esporte-futebol.jpg" alt="">
             <h3>Futebol</h3>
-            <p>Ver categoria</p>
-          </div>
+          </a>
         </article>
 
-        <article class="card">
-          <div class="card-img">
-            <img src="img/esporte-basquete.jpg" alt="Basquete">
-          </div>
-          <div class="card-conteudo">
+        <article class="card-esporte">
+          <a href="Paginas/catalogo.html?categoria=basquete">
+            <img src="Assets/Imagens/Home/esporte-basquete.jpg" alt="">
             <h3>Basquete</h3>
-            <p>Ver categoria</p>
-          </div>
+          </a>
         </article>
 
-        <article class="card">
-          <div class="card-img">
-            <img src="img/esporte-treino.jpg" alt="Treino">
-          </div>
-          <div class="card-conteudo">
-            <h3>Treino</h3>
-            <p>Ver categoria</p>
-          </div>
+        <article class="card-esporte">
+          <a href="Paginas/catalogo.html?categoria=volei">
+            <img src="Assets/Imagens/Home/esporte-volei.jpg" alt="">
+            <h3>Vôlei</h3>
+          </a>
         </article>
+
       </div>
     </section>
 
-    <!-- GRUPO 2: 8 CARDS DE PRODUTOS (2 LINHAS DE 4) -->
-    <section class="secao">
-      <h2 class="titulo-secao">Produtos em Destaque</h2>
-      <div class="grid-4">
-        <!-- Linha 1 (4 produtos) -->
-        <article class="card">
-          <div class="card-img">
-            <img src="img/produto-1.jpg" alt="Tênis Produto 1">
-          </div>
-          <div class="card-conteudo">
-            <h3>Tênis Runner Pro</h3>
-            <p class="preco">R$ 399,90</p>
-          </div>
+    <!-- PRODUTOS EM DESTAQUE: DADOS ESTÁTICOS PARA VALIDAÇÃO VISUAL -->
+    <section class="secao-home secao-produtos" id="destaques" aria-labelledby="titulo-produtos">
+      <h2 id="titulo-produtos" class="titulo-secao">Produtos em destaque</h2>
+      <div class="grade-produtos" id="lista-produtos">
+        <article class="card-produto">
+          <figure class="imagem-produto">
+            <a href="Paginas/detalhes.html">
+              <img src="Assets/Imagens/Futebol/chuteira-de-campo-unissex.jpg" alt="Chuteira de campo" loading="lazy">
+            </a>
+            <button type="button" class="btn-carrinho" aria-label="Adicionar chuteira de campo ao carrinho">
+              <img src="Assets/Icones/carrinho.svg" alt="">
+            </button>
+          </figure>
+          <h3><a href="Paginas/detalhes.html">Chuteira de campo</a></h3>
+          <strong class="preco">R$ 199,90</strong>
+          <a class="btn-detalhes" href="Paginas/detalhes.html">Ver Detalhes</a>
+          <button type="button" class="btn-adicionar">Adicionar</button>
         </article>
 
-        <article class="card">
-          <div class="card-img">
-            <img src="img/produto-2.jpg" alt="Tênis Produto 2">
-          </div>
-          <div class="card-conteudo">
-            <h3>Tênis Speed Air</h3>
-            <p class="preco">R$ 449,90</p>
-          </div>
+        <article class="card-produto">
+          <figure class="imagem-produto">
+            <a href="Paginas/detalhes.html">
+              <img src="Assets/Imagens/Corrida/camiseta-de-compressao-masculina.jpg" alt="Camiseta esportiva" loading="lazy">
+            </a>
+            <button type="button" class="btn-carrinho" aria-label="Adicionar camiseta esportiva ao carrinho">
+              <img src="Assets/Icones/carrinho.svg" alt="">
+            </button>
+          </figure>
+          <h3><a href="Paginas/detalhes.html">Camiseta esportiva</a></h3>
+          <strong class="preco">R$ 59,90</strong>
+          <a class="btn-detalhes" href="Paginas/detalhes.html">Ver Detalhes</a>
+          <button type="button" class="btn-adicionar">Adicionar</button>
         </article>
 
-        <article class="card">
-          <div class="card-img">
-            <img src="img/produto-3.jpg" alt="Tênis Produto 3">
-          </div>
-          <div class="card-conteudo">
-            <h3>Tênis Force Max</h3>
-            <p class="preco">R$ 529,90</p>
-          </div>
+        <article class="card-produto">
+          <figure class="imagem-produto">
+            <a href="Paginas/detalhes.html">
+              <img src="Assets/Imagens/Futebol/caneleiras-de-futebol.jpg" alt="Luvas de goleiro" loading="lazy">
+            </a>
+            <button type="button" class="btn-carrinho" aria-label="Adicionar luvas de goleiro ao carrinho">
+              <img src="Assets/Icones/carrinho.svg" alt="">
+            </button>
+          </figure>
+          <h3><a href="Paginas/detalhes.html">Luvas de goleiro</a></h3>
+          <strong class="preco">R$ 199,90</strong>
+          <a class="btn-detalhes" href="Paginas/detalhes.html">Ver Detalhes</a>
+          <button type="button" class="btn-adicionar">Adicionar</button>
         </article>
 
-        <article class="card">
-          <div class="card-img">
-            <img src="img/produto-4.jpg" alt="Tênis Produto 4">
-          </div>
-          <div class="card-conteudo">
-            <h3>Tênis Street Grip</h3>
-            <p class="preco">R$ 349,90</p>
-          </div>
+        <article class="card-produto">
+          <figure class="imagem-produto">
+            <a href="Paginas/detalhes.html">
+              <img src="Assets/Imagens/Corrida/tenis-de-corrida-masculino.jpg" alt="Tênis de corrida" loading="lazy">
+            </a>
+            <button type="button" class="btn-carrinho" aria-label="Adicionar tênis de corrida ao carrinho">
+              <img src="Assets/Icones/carrinho.svg" alt="">
+            </button>
+          </figure>
+          <h3><a href="Paginas/detalhes.html">Tênis de corrida</a></h3>
+          <strong class="preco">R$ 199,90</strong>
+          <a class="btn-detalhes" href="Paginas/detalhes.html">Ver Detalhes</a>
+          <button type="button" class="btn-adicionar">Adicionar</button>
         </article>
 
-        <!-- Linha 2 (4 produtos) -->
-        <article class="card">
-          <div class="card-img">
-            <img src="img/produto-5.jpg" alt="Tênis Produto 5">
-          </div>
-          <div class="card-conteudo">
-            <h3>Tênis Ultra Boost</h3>
-            <p class="preco">R$ 599,90</p>
-          </div>
+        <article class="card-produto">
+          <figure class="imagem-produto">
+            <a href="Paginas/detalhes.html">
+              <img src="Assets/Imagens/Corrida/top-esportivo-feminino.jpg" alt="Top esportivo" loading="lazy">
+            </a>
+            <button type="button" class="btn-carrinho" aria-label="Adicionar top esportivo ao carrinho">
+              <img src="Assets/Icones/carrinho.svg" alt="">
+            </button>
+          </figure>
+          <h3><a href="Paginas/detalhes.html">Top esportivo</a></h3>
+          <strong class="preco">R$ 199,90</strong>
+          <a class="btn-detalhes" href="Paginas/detalhes.html">Ver Detalhes</a>
+          <button type="button" class="btn-adicionar">Adicionar</button>
         </article>
 
-        <article class="card">
-          <div class="card-img">
-            <img src="img/produto-6.jpg" alt="Tênis Produto 6">
-          </div>
-          <div class="card-conteudo">
-            <h3>Tênis Court Flex</h3>
-            <p class="preco">R$ 379,90</p>
-          </div>
+        <article class="card-produto">
+          <figure class="imagem-produto">
+            <a href="Paginas/detalhes.html">
+              <img src="Assets/Imagens/Corrida/shorts-de-corrida-feminino.jpg" alt="Short de treino" loading="lazy">
+            </a>
+            <button type="button" class="btn-carrinho" aria-label="Adicionar short de treino ao carrinho">
+              <img src="Assets/Icones/carrinho.svg" alt="">
+            </button>
+          </figure>
+          <h3><a href="Paginas/detalhes.html">Short de treino</a></h3>
+          <strong class="preco">R$ 79,90</strong>
+          <a class="btn-detalhes" href="Paginas/detalhes.html">Ver Detalhes</a>
+          <button type="button" class="btn-adicionar">Adicionar</button>
         </article>
 
-        <article class="card">
-          <div class="card-img">
-            <img src="img/produto-7.jpg" alt="Tênis Produto 7">
-          </div>
-          <div class="card-conteudo">
-            <h3>Tênis Impact X</h3>
-            <p class="preco">R$ 489,90</p>
-          </div>
+        <article class="card-produto">
+          <figure class="imagem-produto">
+            <a href="Paginas/detalhes.html">
+              <img src="Assets/Imagens/Basquete/mochila-esportiva-basquete.jpg" alt="Mochila esportiva" loading="lazy">
+            </a>
+            <button type="button" class="btn-carrinho" aria-label="Adicionar mochila esportiva ao carrinho">
+              <img src="Assets/Icones/carrinho.svg" alt="">
+            </button>
+          </figure>
+          <h3><a href="Paginas/detalhes.html">Mochila esportiva</a></h3>
+          <strong class="preco">R$ 199,90</strong>
+          <a class="btn-detalhes" href="Paginas/detalhes.html">Ver Detalhes</a>
+          <button type="button" class="btn-adicionar">Adicionar</button>
         </article>
 
-        <article class="card">
-          <div class="card-img">
-            <img src="img/produto-8.jpg" alt="Tênis Produto 8">
-          </div>
-          <div class="card-conteudo">
-            <h3>Tênis Lite Walk</h3>
-            <p class="preco">R$ 299,90</p>
-          </div>
+        <article class="card-produto">
+          <figure class="imagem-produto">
+            <a href="Paginas/detalhes.html">
+              <img src="Assets/Imagens/Corrida/tenis-de-corrida-feminino.jpg" alt="Tênis de corrida" loading="lazy">
+            </a>
+            <button type="button" class="btn-carrinho" aria-label="Adicionar tênis de corrida ao carrinho">
+              <img src="Assets/Icones/carrinho.svg" alt="">
+            </button>
+          </figure>
+          <h3><a href="Paginas/detalhes.html">Tênis de corrida</a></h3>
+          <strong class="preco">R$ 199,90</strong>
+          <a class="btn-detalhes" href="Paginas/detalhes.html">Ver Detalhes</a>
+          <button type="button" class="btn-adicionar">Adicionar</button>
         </article>
+
       </div>
     </section>
 
-    <!-- ABAIXO DOS 12 CARDS: 3 CARDS DE MODALIDADE -->
-    <section class="secao">
-      <h2 class="titulo-secao">Escolha por Modalidade</h2>
-      <div class="grid-3">
-        <article class="card-modalidade">
-          <img src="img/modalidade-correr.jpg" alt="Pra correr">
-          <div class="modalidade-overlay">
-            <h3>Pra correr</h3>
-            <span>Explorar</span>
-          </div>
+    <!-- INSPIRAÇÃO ESPORTIVA -->
+    <section class="secao-home secao-inspiracao" aria-labelledby="titulo-inspiracao">
+      <h2 id="titulo-inspiracao" class="titulo-secao">Inspire-se e monte seu outfit</h2>
+      <div class="grade-outfits">
+        <article class="card-outfit">
+          <a href="Paginas/catalogo.html?categoria=corrida">
+            <figure class="imagem-outfit">
+              <img src="Assets/Imagens/Home/outfit-corrida.jpg" alt="Corredores em uma pista de atletismo" loading="lazy">
+            </figure>
+            <h3>Para correr</h3>
+            <p>Leveza a cada passo</p>
+          </a>
         </article>
 
-        <article class="card-modalidade">
-          <img src="img/modalidade-academia.jpg" alt="Academia">
-          <div class="modalidade-overlay">
-            <h3>Academia</h3>
-            <span>Explorar</span>
-          </div>
+        <article class="card-outfit">
+          <figure class="imagem-outfit" role="img" aria-label="Foto ainda não disponível"></figure>
+          <h3>Para correr</h3>
+          <p>Leveza a cada passo</p>
         </article>
 
-        <article class="card-modalidade">
-          <img src="img/modalidade-leveza.jpg" alt="Leveza">
-          <div class="modalidade-overlay">
-            <h3>Leveza</h3>
-            <span>Explorar</span>
-          </div>
+        <article class="card-outfit">
+          <figure class="imagem-outfit" role="img" aria-label="Foto ainda não disponível"></figure>
+          <h3>Para correr</h3>
+          <p>Leveza a cada passo</p>
         </article>
       </div>
     </section>
@@ -229,9 +264,9 @@
   <!-- RODAPÉ -->
   <footer class="rodape">
     <div class="rodape-conteudo">
-      <section class="rodape-colunas">
+      <section class="rodape-colunas" aria-label="Links do rodapé">
         <nav aria-label="Minha Conta">
-          <h4>Minha Conta</h4>
+          <h2>Minha Conta</h2>
           <ul>
             <li><a href="#">Meus pedidos</a></li>
             <li><a href="Paginas/area-adm.html">Meus dados</a></li>
@@ -240,7 +275,7 @@
         </nav>
 
         <nav aria-label="Redes Sociais">
-          <h4>Redes Sociais</h4>
+          <h2>Redes Sociais</h2>
           <ul>
             <li><a href="#">Instagram</a></li>
             <li><a href="#">Facebook</a></li>
@@ -249,14 +284,14 @@
         </nav>
       </section>
 
-      <hr>
+      <hr class="rodape-divisor">
 
-      <section class="rodape-base">
-        <p class="marca">PD SPORTS</p>
-        <small>© 2026 PD Sports. Todos os direitos reservados.</small>
+      <section class="rodape-base" aria-label="Informações da loja">
+        <p class="rodape-marca">LOJA ESPORTE</p>
+        <small>© 2026 Loja Esporte. Todos os direitos reservados.</small>
         <nav class="links-legais" aria-label="Links legais">
           <a href="#">Privacidade</a>
-          <span>·</span>
+          <span aria-hidden="true">·</span>
           <a href="#">Termos de uso</a>
         </nav>
       </section>

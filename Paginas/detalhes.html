@@ -264,32 +264,35 @@
   <!-- RODAPÉ -->
   <footer class="rodape">
     <div class="rodape-conteudo">
-      <nav class="navegacao-rodape" aria-label="Links do rodapé">
-        <section aria-labelledby="titulo-conta">
-          <h2 id="titulo-conta">Minha Conta</h2>
+      <section class="rodape-colunas" aria-label="Links do rodapé">
+        <nav aria-label="Minha Conta">
+          <h2>Minha Conta</h2>
           <ul>
-            <li><button type="button">Meus pedidos</button></li>
-            <li><button type="button">Meus dados</button></li>
-            <li><button type="button">Favoritos</button></li>
+            <li><a href="#">Meus pedidos</a></li>
+            <li><a href="area-adm.html">Meus dados</a></li>
+            <li><a href="#">Favoritos</a></li>
           </ul>
-        </section>
-        <section aria-labelledby="titulo-redes">
-          <h2 id="titulo-redes">Redes Sociais</h2>
-          <ul>
-            <li><button type="button">Instagram</button></li>
-            <li><button type="button">Facebook</button></li>
-            <li><button type="button">YouTube</button></li>
-          </ul>
-        </section>
-      </nav>
+        </nav>
 
-      <section class="rodape-legal" aria-labelledby="titulo-loja">
-        <h2 id="titulo-loja">LOJA ESPORTE</h2>
-        <p>© 2026 Loja Esporte. Todos os direitos reservados.</p>
-        <nav aria-label="Informações legais">
-          <button type="button">Privacidade</button>
-          <span aria-hidden="true"> · </span>
-          <button type="button">Termos de uso</button>
+        <nav aria-label="Redes Sociais">
+          <h2>Redes Sociais</h2>
+          <ul>
+            <li><a href="#">Instagram</a></li>
+            <li><a href="#">Facebook</a></li>
+            <li><a href="#">YouTube</a></li>
+          </ul>
+        </nav>
+      </section>
+
+      <hr class="rodape-divisor">
+
+      <section class="rodape-base" aria-label="Informações da loja">
+        <p class="rodape-marca">LOJA ESPORTE</p>
+        <small>© 2026 Loja Esporte. Todos os direitos reservados.</small>
+        <nav class="links-legais" aria-label="Links legais">
+          <a href="#">Privacidade</a>
+          <span aria-hidden="true">·</span>
+          <a href="#">Termos de uso</a>
         </nav>
       </section>
     </div>
