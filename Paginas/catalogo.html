@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PD Sports</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@200..900&family=Keania+One&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../Styles/global.css">
     <link rel="stylesheet" href="../Styles/catalogo.css">
 
@@ -15,21 +16,24 @@
 <body data-pagina="catalogo">
  <header class="topo">
     <section class="topo-superior">
-      <a href="../index.html" class="logo">PD SPORTS</a>
+      <a href="../Index.html" class="logo" aria-label="PD SPORTS — página inicial">PD SPORTS</a>
+
+      <form class="barra-busca" role="search" aria-label="Buscar na loja" action="catalogo.html" method="get">
+        <button type="submit" class="botao-icone" aria-label="Pesquisar">
+          <img src="../Assets/Icones/lupa-para-a-esquerda.svg" alt="" aria-hidden="true">
+        </button>
+        <input type="search" name="busca" placeholder="O que você está procurando?" aria-label="Buscar produtos">
+      </form>
+
       <nav class="icones-acao" aria-label="Menu do usuário">
-        <a href="carrinho.html" aria-label="Carrinho">
-          <img src="../Assets/Icones/carrinho.svg" alt="Carrinho">
+        <a href="area-adm.html" class="botao-icone" aria-label="Minha conta">
+          <img src="../Assets/Icones/perfil.svg" alt="" aria-hidden="true">
         </a>
-        <a href="#" aria-label="Minha conta">
-          <img src="../Assets/Icones/perfil.svg" alt="Minha conta">
+        <a href="carrinho.html" class="botao-icone" aria-label="Carrinho">
+          <img src="../Assets/Icones/carrinho.svg" alt="" aria-hidden="true">
         </a>
       </nav>
     </section>
-
-    <form class="barra-busca" role="search">
-      <img src="../Assets/Icones/lupa-para-a-esquerda.svg" alt="" aria-hidden="true">
-      <input type="search" placeholder="O que você está procurando?" aria-label="Buscar produtos">
-    </form>
 
     <nav class="categorias-pilulas" aria-label="Categorias rápidas">
       <ul>
@@ -42,13 +46,14 @@
         <li><a href="catalogo.html?categoria=padel">Padel</a></li>
         <li><a href="catalogo.html?categoria=beach-tenis">Beach Tênis</a></li>
         <li><a href="catalogo.html?categoria=natacao">Natação</a></li>
+      </ul>
+      <ul>
         <li><a href="catalogo.html?categoria=ping-pong">Ping Pong</a></li>
         <li><a href="catalogo.html?categoria=tiro-ao-alvo">Tiro ao Alvo</a></li>
         <li><a href="catalogo.html?categoria=artes-marciais">Artes Marciais</a></li>
         <li><a href="catalogo.html?categoria=ciclismo">Ciclismo</a></li>
         <li><a href="catalogo.html?categoria=surf">Surf</a></li>
         <li><a href="catalogo.html?categoria=golf">Golf</a></li>
-        
       </ul>
     </nav>
   </header>

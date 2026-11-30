@@ -57,114 +57,8 @@ img {
 }
 
 /* =========================
-   CABEÇALHO
-========================= */
-
-.topo {
-    padding: 12px 16px;
-}
-
-.topo-superior {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    grid-template-areas:
-        "logo icones"
-        "busca busca";
-    align-items: center;
-    gap: 14px;
-}
-
-.logo {
-    grid-area: logo;
-    font-family: var(--fonte-logo);
-    font-size: 17px;
-    white-space: nowrap;
-}
-
-.icones-acao {
-    grid-area: icones;
-}
-
-.icones-acao ul {
-    display: flex;
-    gap: 10px;
-}
-
-.botao-icone {
-    display: grid;
-    place-items: center;
-    width: 31px;
-    height: 32px;
-}
-
-.botao-icone img {
-    width: 19px;
-    height: 19px;
-}
-
-.barra-busca {
-    grid-area: busca;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    height: 44px;
-    padding: 0 13px;
-    background-color: #F6F6F6;
-    border: 1px solid #D2D2D2;
-    border-radius: 4px;
-}
-
-.barra-busca .botao-icone {
-    flex: 0 0 18px;
-}
-
-.barra-busca img {
-    width: 14px;
-    height: 14px;
-}
-
-.barra-busca input {
-    width: 100%;
-    min-width: 0;
-    border: none;
-    background: transparent;
-    font-size: 12px;
-    font-weight: 700;
-}
-
-.categorias-pilulas {
-    margin-top: 14px;
-    padding: 10px 0;
-}
-
-.categorias-pilulas ul {
-    display: flex;
-    gap: 10px;
-    overflow-x: auto;
-    scrollbar-width: none;
-}
-
-.categorias-pilulas a {
-    display: block;
-    padding: 5px 10px;
-    border: 1px solid #111111;
-    border-radius: 20px;
-    font-size: 12px;
-    font-weight: 700;
-    white-space: nowrap;
-}
-
-.categorias-pilulas a:hover {
-    background-color: var(--color-accent);
-}
-
-/* =========================
    CONTEÚDO E GALERIA
 ========================= */
-
-.categorias-pilulas a.ativo {
-    background-color: var(--color-accent);
-}
 
 .conteudo-produto {
     width: min(100% - 32px, 1200px);
@@ -644,37 +538,11 @@ img {
     text-decoration: underline;
 }
 
-
 /* =========================
    RESPONSIVIDADE - TABLET
 ========================= */
 
 @media (min-width: 768px) {
-    .topo {
-        padding: 16px 24px;
-    }
-
-    .topo-superior {
-        grid-template-columns: auto minmax(0, 573px) auto;
-        grid-template-areas: "logo busca icones";
-        justify-content: space-between;
-        gap: 24px;
-        max-width: 1080px;
-        margin: 0 auto;
-    }
-
-    .logo {
-        font-size: 26px;
-    }
-
-    .barra-busca input {
-        font-size: 16px;
-    }
-
-    .categorias-pilulas {
-        max-width: 1080px;
-        margin-inline: auto;
-    }
 
     .conteudo-produto,
     .rodape-conteudo {
@@ -692,43 +560,6 @@ img {
 ========================= */
 
 @media (min-width: 1024px) {
-    .topo {
-        padding: 14px 24px;
-    }
-
-    .topo-superior {
-        gap: 32px;
-    }
-
-    .logo {
-        font-size: 36px;
-    }
-
-    .barra-busca {
-        height: 47px;
-    }
-
-    .barra-busca input {
-        font-size: 20px;
-    }
-
-    .icones-acao ul {
-        gap: 30px;
-    }
-
-    .botao-icone {
-        width: 44px;
-        height: 47px;
-    }
-
-    .icones-acao img {
-        width: 32px;
-        height: 32px;
-    }
-
-    .categorias-pilulas {
-        display: none;
-    }
 
     .rodape-conteudo {
         display: grid;
@@ -875,5 +706,233 @@ img {
 
     .nota-geral {
         flex-wrap: wrap;
+    }
+}
+
+/* =========================
+   CABEÇALHO (MOBILE FIRST)
+========================= */
+
+.topo {
+    width: 100%;
+    padding: 12px 16px;
+    background-color: #FFFFFF;
+    color: var(--color-text);
+    font-family: var(--font-body);
+    line-height: 1.1;
+}
+
+.topo-superior {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+        "logo icones"
+        "busca busca";
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    max-width: 1080px;
+    margin: 0 auto;
+}
+
+.topo .logo {
+    grid-area: logo;
+    font-family: var(--fonte-logo);
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.4;
+    color: inherit;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.topo .icones-acao {
+    grid-area: icones;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 10px;
+}
+
+.topo .botao-icone {
+    display: grid;
+    place-items: center;
+    width: 31px;
+    height: 32px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.topo .botao-icone img {
+    display: block;
+    width: 19px;
+    height: 19px;
+    object-fit: contain;
+}
+
+.topo .barra-busca {
+    grid-area: busca;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    width: 100%;
+    height: 44px;
+    margin: 0;
+    padding: 0 13px;
+    background-color: #F6F6F6;
+    border: 1px solid #D2D2D2;
+    border-radius: 4px;
+}
+
+.topo .barra-busca:focus-within {
+    border-color: var(--color-text);
+}
+
+.topo .barra-busca .botao-icone {
+    flex: 0 0 18px;
+}
+
+.topo .barra-busca img {
+    width: 14px;
+    height: 14px;
+}
+
+.topo .barra-busca input {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: inherit;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.2;
+    outline: none;
+}
+
+.topo .barra-busca input::placeholder {
+    color: #666666;
+    opacity: 1;
+}
+
+.topo .categorias-pilulas {
+    display: flex;
+    gap: 10px;
+    max-width: 1080px;
+    margin: 10px auto 0;
+    padding: 10px 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.topo .categorias-pilulas::-webkit-scrollbar {
+    display: none;
+}
+
+.topo .categorias-pilulas ul {
+    display: flex;
+    flex: 0 0 auto;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.topo .categorias-pilulas a {
+    display: block;
+    padding: 5px;
+    border: 1px solid #111111;
+    border-radius: 20px;
+    background-color: #FFFFFF;
+    color: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 13px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.topo .categorias-pilulas a:hover,
+.topo .categorias-pilulas a.ativo,
+.topo .categorias-pilulas a[aria-current="page"] {
+    background-color: var(--color-accent);
+}
+
+.topo a:focus-visible,
+.topo button:focus-visible {
+    outline: 2px solid #457000;
+    outline-offset: 2px;
+}
+
+@media (min-width: 768px) {
+    .topo-superior {
+        grid-template-columns: auto minmax(0, 573px) auto;
+        grid-template-areas: "logo busca icones";
+        justify-content: space-between;
+        gap: 24px;
+    }
+
+    .topo .logo {
+        font-size: 26px;
+    }
+
+    .topo .barra-busca input {
+        font-size: 16px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .topo-superior {
+        min-height: 50px;
+        gap: 32px;
+    }
+
+    .topo .logo {
+        font-size: 36px;
+    }
+
+    .topo .barra-busca {
+        height: 47px;
+    }
+
+    .topo .barra-busca input {
+        font-size: 20px;
+    }
+
+    .topo .icones-acao {
+        gap: 30px;
+    }
+
+    .topo .icones-acao .botao-icone {
+        width: 44px;
+        height: 47px;
+    }
+
+    .topo .icones-acao img {
+        width: 32px;
+        height: 32px;
+    }
+
+    .topo .categorias-pilulas {
+        flex-direction: column;
+        align-items: center;
+        overflow: visible;
+    }
+
+    .topo .categorias-pilulas ul {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .topo .categorias-pilulas a {
+        font-size: 20px;
+        line-height: 22px;
     }
 }
