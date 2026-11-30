@@ -1,6 +1,9 @@
 const listaProdutos = document.querySelector("#lista-produtos");
 const modeloProduto = document.querySelector("#modelo-produto");
 const tituloProdutos = document.querySelector("#titulo-produtos");
+const mensagemProdutos = document.querySelector("#mensagem-produtos");
+const repetirProdutos = document.querySelector("#repetir-produtos");
+let carregandoProdutos = false;
 const pagina = document.body.dataset.pagina;
 
 
@@ -22,6 +25,9 @@ function adicionarCard(produto) {
 
   imagem.src = caminhoImagem;
   imagem.alt = produto.nome;
+  imagem.onerror = function () {
+    this.alt = "Imagem indisponível: " + produto.nome;
+  };
   nome.textContent = produto.nome;
   preco.textContent = Number(produto.preco).toLocaleString("pt-BR", {
     style: "currency",
@@ -33,29 +39,51 @@ function adicionarCard(produto) {
 }
 
 async function carregarProdutos() {
-  const produtos = await listarProdutos();
-  const destaques = [];
-
-  for (let i = 0; i < produtos.length; i++) {
-    if (produtos[i].destaque === true) {
-      destaques.push(produtos[i]);
-    }
-  }
-
-  let produtosExibidos = produtos;
-  tituloProdutos.textContent = "Produtos";
-
-  if (pagina === "home" && destaques.length > 0) {
-    produtosExibidos = destaques;
-    tituloProdutos.textContent = "Produtos em destaque";
-  }
-
+  if (carregandoProdutos) return;
+  carregandoProdutos = true;
   listaProdutos.textContent = "";
+  listaProdutos.setAttribute("aria-busy", "true");
+  mensagemProdutos.textContent = "Carregando produtos...";
+  mensagemProdutos.setAttribute("role", "status");
+  repetirProdutos.hidden = true;
+  try {
+    const produtos = await listarProdutos();
+    const destaques = [];
 
-  // 20 produtos (teste)
-  for (let i = 0; i < produtosExibidos.length && i < 20; i++) {
-    adicionarCard(produtosExibidos[i]);
+    for (let i = 0; i < produtos.length; i++) {
+      if (produtos[i].destaque === true) {
+        destaques.push(produtos[i]);
+      }
+    }
+
+    let produtosExibidos = produtos;
+    tituloProdutos.textContent = "Produtos";
+
+    if (pagina === "home" && destaques.length > 0) {
+      produtosExibidos = destaques;
+      tituloProdutos.textContent = "Produtos em destaque";
+    }
+
+    listaProdutos.textContent = "";
+
+    // 20 produtos (teste)
+    for (let i = 0; i < produtosExibidos.length && i < 20; i++) {
+      adicionarCard(produtosExibidos[i]);
+    }
+    mensagemProdutos.textContent = "";
+    if (produtosExibidos.length === 0) {
+      mensagemProdutos.textContent = "Nenhum produto cadastrado.";
+    }
+  } catch (erro) {
+    listaProdutos.textContent = "";
+    mensagemProdutos.textContent = erro.message;
+    mensagemProdutos.setAttribute("role", "alert");
+    repetirProdutos.hidden = false;
+  } finally {
+    listaProdutos.setAttribute("aria-busy", "false");
+    carregandoProdutos = false;
   }
 }
 
+repetirProdutos.onclick = carregarProdutos;
 carregarProdutos();

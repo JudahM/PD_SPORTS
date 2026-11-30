@@ -9,6 +9,7 @@
   <script src="scripts/produtos-api.js" defer></script>
   <script src="scripts/imagens-produtos.js" defer></script>
   <script src="scripts/exibir-produtos.js" defer></script>
+  <link rel="stylesheet" href="styles/mensagens-produtos.css">
 </head>
 <body data-pagina="home">
  <header class="topo">
@@ -91,6 +92,8 @@
     <section id="destaques" class="secao-produtos">
       <h2 id="titulo-produtos">Produtos</h2>
 
+      <p id="mensagem-produtos" role="status" aria-live="polite"></p>
+      <button id="repetir-produtos" class="produtos-repetir" type="button" hidden>Tentar novamente</button>
       <section class="grade-produtos" id="lista-produtos" aria-label="Produtos"></section>
 
       <template id="modelo-produto">
