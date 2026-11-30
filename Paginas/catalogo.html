@@ -5,9 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PD Sports</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="../Styles/PaginaInicial.css">
+    <link rel="stylesheet" href="../styles/PaginaInicial.css">
+  <script src="../scripts/produtos-api.js" defer></script>
+  <script src="../scripts/imagens-produtos.js" defer></script>
+  <script src="../scripts/exibir-produtos.js" defer></script>
 </head>
-<body>
+<body data-pagina="catalogo">
  <header class="topo">
     <section class="topo-superior">
       <a href="../index.html" class="logo">PD SPORTS</a>
@@ -25,7 +28,7 @@
 
     <nav class="categorias-pilulas" aria-label="Categorias rápidas">
       <ul>
-        <li><a href="catalogo.html?categoria=tenis" class="ativo">Tênis</a></li>
+        <li><a href="catalogo.html?categoria=tenis">Tênis</a></li>
         <li><a href="catalogo.html?categoria=futebol">Futebol</a></li>
         <li><a href="catalogo.html?categoria=basquete">Basquete</a></li>
         <li><a href="catalogo.html?categoria=corrida">Corrida</a></li>
@@ -49,91 +52,21 @@
 
     <!-- PRODUTOS EM DESTAQUE -->
     <section id="destaques" class="secao-produtos">
-      <h2>Produto de Tênis</h2>
+      <h2 id="titulo-produtos">Produtos</h2>
 
-      <section class="grade-produtos">
-        <!-- Fileira 1 -->
+      <section class="grade-produtos" id="lista-produtos" aria-label="Produtos"></section>
+
+      <template id="modelo-produto">
         <article class="card-produto">
           <figure>
-            <a href="detalhes.html"><img src="../Assets/Imagens/Tenis/tenis-de-saibro-feminino.jpg" alt="Tênis de corrida"></a>
+            <a href="detalhes.html"><img alt="" loading="lazy"></a>
             <button type="button" class="btn-favorito" aria-label="Favoritar"><i class="bi bi-heart"></i></button>
           </figure>
-          <h3><a href="detalhes.html">Tênis Feminino Nike Air Max Excee</a></h3>
-          <strong class="preco">R$ 299,99</strong>
+          <h3><a href="detalhes.html"></a></h3>
+          <strong class="preco"></strong>
           <button type="button" class="btn-adicionar">Adicionar</button>
         </article>
-
-        <article class="card-produto">
-          <figure>
-            <a href="detalhes.html"><img src="../Assets/Imagens/Corrida/camiseta-de-compressao-masculina.jpg" alt="Camiseta esportiva"></a>
-            <button type="button" class="btn-favorito" aria-label="Favoritar"><i class="bi bi-heart"></i></button>
-          </figure>
-          <h3><a href="detalhes.html">Camiseta esportiva</a></h3>
-          <strong class="preco">R$ 59,90</strong>
-          <button type="button" class="btn-adicionar">Adicionar</button>
-        </article>
-
-        <article class="card-produto">
-          <figure>
-            <a href="detalhes.html"><img src="../Assets/Imagens/Corrida/shorts-de-corrida-feminino.jpg" alt="Short de treino"></a>
-            <button type="button" class="btn-favorito" aria-label="Favoritar"><i class="bi bi-heart"></i></button>
-          </figure>
-          <h3><a href="detalhes.html">Short de treino</a></h3>
-          <strong class="preco">R$ 79,90</strong>
-          <button type="button" class="btn-adicionar">Adicionar</button>
-        </article>
-
-        <article class="card-produto">
-          <figure>
-            <a href="detalhes.html"><img src="../Assets/Imagens/Futebol/bola-de-futebol-profissional.jpg" alt="Bola de futebol"></a>
-            <button type="button" class="btn-favorito" aria-label="Favoritar"><i class="bi bi-heart"></i></button>
-          </figure>
-          <h3><a href="detalhes.html">Bola de futebol</a></h3>
-          <strong class="preco">R$ 89,90</strong>
-          <button type="button" class="btn-adicionar">Adicionar</button>
-        </article>
-
-        <!-- Fileira 2 -->
-        <article class="card-produto">
-          <figure>
-            <a href="detalhes.html"><img src="../Assets/Imagens/Corrida/top-esportivo-feminino.jpg" alt="Top esportivo"></a>
-            <button type="button" class="btn-favorito" aria-label="Favoritar"><i class="bi bi-heart"></i></button>
-          </figure>
-          <h3><a href="detalhes.html">Top esportivo</a></h3>
-          <strong class="preco">R$ 69,90</strong>
-          <button type="button" class="btn-adicionar">Adicionar</button>
-        </article>
-
-        <article class="card-produto">
-          <figure>
-            <a href="detalhes.html"><img src="../Assets/Imagens/Pilates/legging-feminina-pilates.jpg" alt="Legging feminina"></a>
-            <button type="button" class="btn-favorito" aria-label="Favoritar"><i class="bi bi-heart"></i></button>
-          </figure>
-          <h3><a href="detalhes.html">Legging feminina</a></h3>
-          <strong class="preco">R$ 119,90</strong>
-          <button type="button" class="btn-adicionar">Adicionar</button>
-        </article>
-
-        <article class="card-produto">
-          <figure>
-            <a href="detalhes.html"><img src="../Assets/Imagens/Basquete/mochila-esportiva-basquete.jpg" alt="Mochila esportiva"></a>
-            <button type="button" class="btn-favorito" aria-label="Favoritar"><i class="bi bi-heart"></i></button>
-          </figure>
-          <h3><a href="detalhes.html">Mochila esportiva</a></h3>
-          <strong class="preco">R$ 129,90</strong>
-          <button type="button" class="btn-adicionar">Adicionar</button>
-        </article>
-
-        <article class="card-produto">
-          <figure>
-            <a href="detalhes.html"><img src="../Assets/Imagens/Ciclismo/garrafa-de-ciclismo.jpg" alt="Garrafa 750 ml"></a>
-            <button type="button" class="btn-favorito" aria-label="Favoritar"><i class="bi bi-heart"></i></button>
-          </figure>
-          <h3><a href="detalhes.html">Garrafa 750 ml</a></h3>
-          <strong class="preco">R$ 39,90</strong>
-          <button type="button" class="btn-adicionar">Adicionar</button>
-        </article>
-      </section>
+      </template>
     </section>
 
   </main>

@@ -5,9 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PD Sports</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="Styles/PaginaInicial.css">
+    <link rel="stylesheet" href="styles/PaginaInicial.css">
+  <script src="scripts/produtos-api.js" defer></script>
+  <script src="scripts/imagens-produtos.js" defer></script>
+  <script src="scripts/exibir-produtos.js" defer></script>
 </head>
-<body>
+<body data-pagina="home">
  <header class="topo">
     <section class="topo-superior">
       <a href="index.html" class="logo">PD SPORTS</a>
@@ -25,7 +28,7 @@
 
     <nav class="categorias-pilulas" aria-label="Categorias rápidas">
       <ul>
-        <li><a href="Paginas/catalogo.html?categoria=tenis" class="ativo">Tênis</a></li>
+        <li><a href="Paginas/catalogo.html?categoria=tenis">Tênis</a></li>
         <li><a href="Paginas/catalogo.html?categoria=futebol">Futebol</a></li>
         <li><a href="Paginas/catalogo.html?categoria=basquete">Basquete</a></li>
         <li><a href="Paginas/catalogo.html?categoria=corrida">Corrida</a></li>
@@ -86,91 +89,21 @@
 
     <!-- PRODUTOS EM DESTAQUE -->
     <section id="destaques" class="secao-produtos">
-      <h2>Produtos em destaque</h2>
+      <h2 id="titulo-produtos">Produtos</h2>
 
-      <section class="grade-produtos">
-        <!-- Fileira 1 -->
+      <section class="grade-produtos" id="lista-produtos" aria-label="Produtos"></section>
+
+      <template id="modelo-produto">
         <article class="card-produto">
           <figure>
-            <a href="Paginas/detalhes.html"><img src="Assets/Imagens/Corrida/tenis-de-corrida-feminino.jpg" alt="Tênis de corrida"></a>
+            <a href="Paginas/detalhes.html"><img alt="" loading="lazy"></a>
             <button type="button" class="btn-favorito" aria-label="Favoritar"><i class="bi bi-heart"></i></button>
           </figure>
-          <h3><a href="Paginas/detalhes.html">Tênis Feminino Nike Air Max Excee</a></h3>
-          <strong class="preco">R$ 299,99</strong>
+          <h3><a href="Paginas/detalhes.html"></a></h3>
+          <strong class="preco"></strong>
           <button type="button" class="btn-adicionar">Adicionar</button>
         </article>
-
-        <article class="card-produto">
-          <figure>
-            <a href="Paginas/detalhes.html"><img src="Assets/Imagens/Futebol/camisa-de-futebol-masculina.jpg" alt="Camiseta esportiva"></a>
-            <button type="button" class="btn-favorito" aria-label="Favoritar"><i class="bi bi-heart"></i></button>
-          </figure>
-          <h3><a href="Paginas/detalhes.html">Camisa Seleção Brasileira 2026</a></h3>
-          <strong class="preco">R$ 299,99</strong>
-          <button type="button" class="btn-adicionar">Adicionar</button>
-        </article>
-
-        <article class="card-produto">
-          <figure>
-            <a href="Paginas/detalhes.html"><img src="Assets/Imagens/Basquete/regata-de-basquete-masculina.jpg" alt="Short de treino"></a>
-            <button type="button" class="btn-favorito" aria-label="Favoritar"><i class="bi bi-heart"></i></button>
-          </figure>
-          <h3><a href="Paginas/detalhes.html">Regata Nike Los Angeles Lakes Masculina</a></h3>
-          <strong class="preco">R$ 299,99</strong>
-          <button type="button" class="btn-adicionar">Adicionar</button>
-        </article>
-
-        <article class="card-produto">
-          <figure>
-            <a href="Paginas/detalhes.html"><img src="Assets/Imagens/Futebol/bola-de-futebol-profissional.jpg" alt="Bola de futebol"></a>
-            <button type="button" class="btn-favorito" aria-label="Favoritar"><i class="bi bi-heart"></i></button>
-          </figure>
-          <h3><a href="Paginas/detalhes.html">Bola de Futebol Nike Academy - Branco</a></h3>
-          <strong class="preco">R$ 119,99</strong>
-          <button type="button" class="btn-adicionar">Adicionar</button>
-        </article>
-
-        <!-- Fileira 2 -->
-        <article class="card-produto">
-          <figure>
-            <a href="Paginas/detalhes.html"><img src="Assets/Imagens/Tenis/tenis-de-piso-rapido-masculino.jpg" alt="Tênis"></a>
-            <button type="button" class="btn-favorito" aria-label="Favoritar"><i class="bi bi-heart"></i></button>
-          </figure>
-          <h3><a href="Paginas/detalhes.html">Tênis Unissex Adidas</a></h3>
-          <strong class="preco">R$ 199,90</strong>
-          <button type="button" class="btn-adicionar">Adicionar</button>
-        </article>
-
-        <article class="card-produto">
-          <figure>
-            <a href="Paginas/detalhes.html"><img src="Assets/Imagens/Futebol/chuteira-de-campo-unissex.jpg" alt="chuteira"></a>
-            <button type="button" class="btn-favorito" aria-label="Favoritar"><i class="bi bi-heart"></i></button>
-          </figure>
-          <h3><a href="Paginas/detalhes.html">Chuteira Adidas Campo Masculina JR9053</a></h3>
-          <strong class="preco">R$ 359,90</strong>
-          <button type="button" class="btn-adicionar">Adicionar</button>
-        </article>
-
-        <article class="card-produto">
-          <figure>
-            <a href="Paginas/detalhes.html"><img src="Assets/Imagens/Futebol/shorts-de-futebol-masculino.jpg" alt="Short do Brasil"></a>
-            <button type="button" class="btn-favorito" aria-label="Favoritar"><i class="bi bi-heart"></i></button>
-          </figure>
-          <h3><a href="Paginas/detalhes.html">Calção Brasil I 2026 Nike Masculino</a></h3>
-          <strong class="preco">R$ 139,99</strong>
-          <button type="button" class="btn-adicionar">Adicionar</button>
-        </article>
-
-        <article class="card-produto">
-          <figure>
-            <a href="Paginas/detalhes.html"><img src="Assets/Imagens/Basquete/faixa-de-cabeca-esportiva.jpg" alt="Boné Basquete"></a>
-            <button type="button" class="btn-favorito" aria-label="Favoritar"><i class="bi bi-heart"></i></button>
-          </figure>
-          <h3><a href="Paginas/detalhes.html">Boné Golden State Warriors NBA Basic Preto</a></h3>
-          <strong class="preco">R$ 121,49</strong>
-          <button type="button" class="btn-adicionar">Adicionar</button>
-        </article>
-      </section>
+      </template>
     </section>
 
     <!-- INSPIRE-SE E MONTE SEU OUTFIT -->
