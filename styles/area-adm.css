@@ -91,55 +91,74 @@ img {
   transform: translateY(0);
 }
 
-/* Cabeçalho administrativo. */
+/* =========================
+   CABEÇALHO ADMINISTRATIVO
+========================= */
 .admin-header {
-  max-width: var(--page-width);
+  width: 100%;
+  max-width: 1440px;
   margin-inline: auto;
-  padding-inline: 20px;
+  padding: 10px 24px;
+  min-height: 131px;
+  background-color: #FFFFFF;
 }
 
 .admin-header__top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 44px;
-  padding-inline: 4px;
+  gap: 12px;
+  min-height: 48px;
 }
 
 .brand-logo {
-  font-family: "Keania One", sans-serif;
-  font-size: 36px;
-  line-height: 1;
+  font-family: var(--fonte-logo);
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.4;
+  white-space: nowrap;
 }
 
 .account-button {
   display: grid;
   place-items: center;
-  width: 24px;
-  height: 28px;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
 }
 
-.account-button svg {
-  width: 22px;
-  height: 22px;
-  stroke-width: 1.4;
+.account-button img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
 }
 
 .admin-header__title {
-  font-size: 15px;
-  font-weight: 500;
-  line-height: 22px;
+  margin-top: 12px;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.1;
 }
 
 .back-link {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  margin-top: 6px;
-  color: var(--color-muted);
-  font-size: 15px;
-  font-weight: 500;
-  line-height: 22px;
+  gap: 10px;
+  margin-top: 8px;
+  color: #666666;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.back-link img {
+  width: 19px;
+  height: 16px;
+  object-fit: contain;
+}
+
+.back-link:hover {
+  text-decoration: underline;
 }
 
 /* Catálogo, filtros e indicadores. */
@@ -623,7 +642,6 @@ select {
    VERSÃO DESKTOP 
    ========================================================= */
 @media (min-width: 960px) {
-  .admin-header,
   .admin-main,
   .site-footer__content {
     max-width: 1440px;
@@ -632,9 +650,11 @@ select {
 
   .admin-header {
     display: grid;
-    grid-template-columns: 1fr auto 1fr;
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
     align-items: center;
-    height: 76px;
+    gap: 32px;
+    min-height: 82px;
+    padding: 24px 64px;
   }
 
   .admin-header__top {
@@ -644,31 +664,37 @@ select {
   .brand-logo {
     grid-column: 1;
     grid-row: 1;
-    justify-self: start;
-    font-size: 20px;
   }
 
   .admin-header__title {
     grid-column: 2;
     grid-row: 1;
-    font-size: 18px;
-    font-weight: 600;
+    margin-top: 0;
+    font-size: 32px;
+    font-weight: 700;
+    text-align: center;
+    line-height: 1.06;
   }
 
   .back-link {
     grid-column: 3;
     grid-row: 1;
-    justify-self: end;
     margin-top: 0;
-    margin-right: 40px;
     color: var(--color-text);
-    font-size: 15px;
+    font-size: 28px;
+    white-space: nowrap;
   }
 
   .account-button {
-    grid-column: 3;
+    grid-column: 4;
     grid-row: 1;
-    justify-self: end;
+    width: 31px;
+    height: 31px;
+  }
+
+  .account-button img {
+    width: 19px;
+    height: 19px;
   }
 
   /* 2. Layout principal em 2 colunas */

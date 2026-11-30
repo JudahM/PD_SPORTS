@@ -19,53 +19,26 @@
 
   <!-- CABEÇALHO -->
   <header class="topo">
-    <div class="topo-superior">
-      <a class="logo" href="../Index.html" aria-label="PD SPORTS — página inicial">PD SPORTS</a>
+    <section class="topo-superior">
+      <a href="../Index.html" class="logo" aria-label="PD SPORTS — página inicial">PD SPORTS</a>
 
-      <form class="barra-busca" role="search" action="catalogo.html" method="get">
+      <form class="barra-busca" role="search" aria-label="Buscar na loja" action="catalogo.html" method="get">
         <button type="submit" class="botao-icone" aria-label="Pesquisar">
-          <img src="../Assets/Icones/lupa-para-a-esquerda.svg" alt="" width="19" height="19" aria-hidden="true">
+          <img src="../Assets/Icones/lupa-para-a-esquerda.svg" alt="" aria-hidden="true">
         </button>
-        <label class="oculto-visualmente" for="busca-produto">Buscar produtos</label>
-        <input id="busca-produto" name="busca" type="search" placeholder="O que você está procurando?">
+        <input type="search" name="busca" placeholder="O que você está procurando?" aria-label="Buscar produtos">
       </form>
 
-      <nav class="icones-acao" aria-label="Minha conta e compras">
-        <ul>
-          <li>
-            <a href="area-adm.html" class="botao-icone" aria-label="Minha conta">
-              <img src="../Assets/Icones/perfil.svg" alt="" width="19" height="19" aria-hidden="true">
-            </a>
-          </li>
-          <li>
-            <a class="botao-icone" href="carrinho.html" aria-label="Carrinho de compras">
-              <img src="../Assets/Icones/carrinho.svg" alt="" width="19" height="19" aria-hidden="true">
-            </a>
-          </li>
-        </ul>
+      <nav class="icones-acao" aria-label="Menu do usuário">
+        <a href="area-adm.html" class="botao-icone" aria-label="Minha conta">
+          <img src="../Assets/Icones/perfil.svg" alt="" aria-hidden="true">
+        </a>
+        <a href="carrinho.html" class="botao-icone" aria-label="Carrinho">
+          <img src="../Assets/Icones/carrinho.svg" alt="" aria-hidden="true">
+        </a>
       </nav>
-    </div>
+    </section>
 
-    <nav class="categorias-pilulas" aria-label="Categorias rápidas">
-      <ul>
-        <li><a href="catalogo.html?categoria=tenis">Tênis</a></li>
-        <li><a href="catalogo.html?categoria=futebol">Futebol</a></li>
-        <li><a href="catalogo.html?categoria=basquete">Basquete</a></li>
-        <li><a href="catalogo.html?categoria=corrida" class="ativo">Corrida</a></li>
-        <li><a href="catalogo.html?categoria=pilates">Pilates</a></li>
-        <li><a href="catalogo.html?categoria=volei">Vôlei</a></li>
-        <li><a href="catalogo.html?categoria=padel">Padel</a></li>
-        <li><a href="catalogo.html?categoria=beach-tenis">Beach Tênis</a></li>
-        <li><a href="catalogo.html?categoria=natacao">Natação</a></li>
-        <li><a href="catalogo.html?categoria=ping-pong">Ping Pong</a></li>
-        <li><a href="catalogo.html?categoria=tiro-ao-alvo">Tiro ao Alvo</a></li>
-        <li><a href="catalogo.html?categoria=artes-marciais">Artes Marciais</a></li>
-        <li><a href="catalogo.html?categoria=ciclismo">Ciclismo</a></li>
-        <li><a href="catalogo.html?categoria=surf">Surf</a></li>
-        <li><a href="catalogo.html?categoria=golf">Golf</a></li>
-        
-      </ul>
-    </nav>
   </header>
 
     <main class="conteudo-produto">
