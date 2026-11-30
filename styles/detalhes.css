@@ -489,54 +489,6 @@ img {
 .metricas-avaliacao progress::-webkit-progress-value { background-color: #111111; }
 .metricas-avaliacao progress::-moz-progress-bar { background-color: #111111; }
 
-/* =========================
-   RODAPÉ
-========================= */
-
-.rodape {
-    background-color: #000000;
-    color: var(--color-accent);
-}
-
-.rodape-conteudo {
-    width: min(100% - 32px, 1200px);
-    margin: 0 auto;
-    padding: 24px 0 36px;
-}
-
-.navegacao-rodape {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-    padding-bottom: 20px;
-    border-bottom: 1px solid #DDDDDD;
-}
-
-.rodape h2 {
-    font-size: 14px;
-}
-
-.navegacao-rodape ul {
-    display: grid;
-    gap: 10px;
-    margin-top: 10px;
-    color: #D2D2D2;
-    font-size: 12px;
-}
-
-.rodape-legal {
-    padding-top: 14px;
-}
-
-.rodape-legal p,
-.rodape-legal nav {
-    margin-top: 8px;
-    font-size: 10px;
-}
-
-.rodape button:hover {
-    text-decoration: underline;
-}
 
 /* =========================
    RESPONSIVIDADE - TABLET
@@ -544,8 +496,7 @@ img {
 
 @media (min-width: 768px) {
 
-    .conteudo-produto,
-    .rodape-conteudo {
+    .conteudo-produto {
         width: min(100% - 48px, 1200px);
     }
 
@@ -555,45 +506,6 @@ img {
     }
 }
 
-/* =========================
-   RESPONSIVIDADE - DESKTOP
-========================= */
-
-@media (min-width: 1024px) {
-
-    .rodape-conteudo {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 44%);
-        align-items: start;
-        gap: 48px;
-        padding: 40px 0;
-    }
-
-    .rodape-legal {
-        grid-column: 1;
-        grid-row: 1;
-        padding: 0;
-    }
-
-    .navegacao-rodape {
-        grid-column: 2;
-        grid-row: 1;
-        border: none;
-        padding: 0;
-        gap: 32px;
-    }
-
-    .rodape h2,
-    .navegacao-rodape ul,
-    .rodape-legal p,
-    .rodape-legal nav {
-        font-size: 20px;
-    }
-
-    .rodape-legal h2 {
-        font-size: 28px;
-    }
-}
 
 @media (min-width: 1024px) {
     .conteudo-produto {
@@ -934,5 +846,153 @@ img {
     .topo .categorias-pilulas a {
         font-size: 20px;
         line-height: 22px;
+    }
+}
+
+/* =========================
+   RODAPÉ (MOBILE FIRST)
+========================= */
+
+.rodape {
+    width: 100%;
+    margin-top: auto;
+    background-color: #000000;
+    color: var(--color-accent);
+    font-family: "Inter", Arial, sans-serif;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.rodape-conteudo {
+    width: min(100% - 32px, 1200px);
+    min-height: 248px;
+    margin: 0 auto;
+    padding: 9px 0 43px;
+}
+
+.rodape-colunas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.rodape-colunas h2 {
+    margin: 0 0 10px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.rodape-colunas ul {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 12px;
+}
+
+.rodape a {
+    color: inherit;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.rodape-colunas a {
+    color: #999999;
+}
+
+.rodape a:hover {
+    color: var(--color-accent);
+    text-decoration: underline;
+}
+
+.rodape a:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+}
+
+.rodape-divisor {
+    height: 1px;
+    margin: 24px 0 8px;
+    border: none;
+    background-color: #D7D7D7;
+}
+
+.rodape-base {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 10px;
+}
+
+.rodape-marca {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.rodape-base small {
+    font-size: inherit;
+}
+
+.rodape .links-legais {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: inherit;
+}
+
+/* =========================
+   RODAPÉ - DESKTOP
+========================= */
+
+@media (min-width: 1024px) {
+    .rodape {
+        font-family: var(--font-body);
+        line-height: 1.05;
+    }
+
+    .rodape-conteudo {
+        display: grid;
+        grid-template-columns: minmax(0, 600fr) minmax(0, 520fr);
+        align-items: start;
+        gap: clamp(24px, 5.56vw, 80px);
+        width: min(100% - 64px, 1200px);
+        min-height: 200px;
+        padding: 40px 0;
+    }
+
+    .rodape-base {
+        grid-column: 1;
+        grid-row: 1;
+        gap: 12px;
+        font-size: 20px;
+    }
+
+    .rodape-marca {
+        font-size: 28px;
+        font-weight: 600;
+    }
+
+    .rodape-colunas {
+        grid-column: 2;
+        grid-row: 1;
+        gap: clamp(24px, 5.56vw, 80px);
+    }
+
+    .rodape-colunas h2 {
+        margin-bottom: 12px;
+        font-size: 20px;
+        font-weight: 700;
+    }
+
+    .rodape-colunas ul {
+        gap: 12px;
+        font-size: 20px;
+    }
+
+    .rodape-divisor {
+        display: none;
     }
 }

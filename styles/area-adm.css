@@ -587,63 +587,13 @@ select {
   margin-top: 26px;
 }
 
-/* Rodapé da loja. */
-.site-footer {
-  margin-top: 26px;
-  color: var(--color-accent);
-  background: #000;
-  font-family: Arial, sans-serif;
-}
-
-.site-footer__content {
-  max-width: var(--page-width);
-  min-height: 213px;
-  margin-inline: auto;
-  padding: 8px 14px 30px;
-}
-
-.footer-navigation {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 22px;
-  padding-bottom: 19px;
-  border-bottom: 1px solid #ddd;
-}
-
-.site-footer h2 {
-  font-size: 12px;
-  line-height: 18px;
-}
-
-.footer-navigation ul {
-  display: grid;
-  gap: 8px;
-  margin-top: 7px;
-  color: #737373;
-  font-size: 11px;
-  font-weight: 600;
-  line-height: 15px;
-}
-
-.footer-legal {
-  padding-top: 8px;
-}
-
-.footer-legal p,
-.footer-legal nav {
-  margin-top: 6px;
-  font-size: 8px;
-  font-weight: 700;
-  line-height: 12px;
-}
 
 
 /* =========================================================
    VERSÃO DESKTOP 
    ========================================================= */
 @media (min-width: 960px) {
-  .admin-main,
-  .site-footer__content {
+  .admin-main {
     max-width: 1440px;
     padding-inline: 48px;
   }
@@ -929,46 +879,152 @@ select {
     white-space: nowrap;
   }
 
-  /* 6. Rodapé Desktop */
-  .site-footer {
-    margin-top: 64px;
-  }
+}
 
-  .site-footer__content {
+/* =========================
+   RODAPÉ (MOBILE FIRST)
+========================= */
+
+.rodape {
+    width: 100%;
+    margin-top: auto;
+    background-color: #000000;
+    color: var(--color-accent);
+    font-family: "Inter", Arial, sans-serif;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.rodape-conteudo {
+    width: min(100% - 32px, 1200px);
+    min-height: 248px;
+    margin: 0 auto;
+    padding: 9px 0 43px;
+}
+
+.rodape-colunas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.rodape-colunas h2 {
+    margin: 0 0 10px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.rodape-colunas ul {
     display: flex;
-    flex-direction: row-reverse;
-    align-items: flex-start;
-    justify-content: space-between;
-    min-height: 170px;
-    padding-block: 36px 44px;
-  }
-
-  .footer-navigation {
-    grid-template-columns: repeat(2, minmax(140px, auto));
-    gap: 80px;
-    padding-bottom: 0;
-    border-bottom: 0;
-  }
-
-  .site-footer h2 {
-    font-size: 14px;
-  }
-
-  .footer-navigation ul {
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
     font-size: 12px;
-  }
+}
 
-  .footer-legal {
-    padding-top: 0;
-  }
+.rodape a {
+    color: inherit;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
 
-  .footer-legal h2 {
-    font-size: 16px;
-  }
+.rodape-colunas a {
+    color: #999999;
+}
 
-  .footer-legal p,
-  .footer-legal nav {
-    margin-top: 10px;
-    font-size: 11px;
-  }
+.rodape a:hover {
+    color: var(--color-accent);
+    text-decoration: underline;
+}
+
+.rodape a:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+}
+
+.rodape-divisor {
+    height: 1px;
+    margin: 24px 0 8px;
+    border: none;
+    background-color: #D7D7D7;
+}
+
+.rodape-base {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 10px;
+}
+
+.rodape-marca {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.rodape-base small {
+    font-size: inherit;
+}
+
+.rodape .links-legais {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: inherit;
+}
+
+/* =========================
+   RODAPÉ - DESKTOP
+========================= */
+
+@media (min-width: 1024px) {
+    .rodape {
+        font-family: var(--font-body);
+        line-height: 1.05;
+    }
+
+    .rodape-conteudo {
+        display: grid;
+        grid-template-columns: minmax(0, 600fr) minmax(0, 520fr);
+        align-items: start;
+        gap: clamp(24px, 5.56vw, 80px);
+        width: min(100% - 64px, 1200px);
+        min-height: 200px;
+        padding: 40px 0;
+    }
+
+    .rodape-base {
+        grid-column: 1;
+        grid-row: 1;
+        gap: 12px;
+        font-size: 20px;
+    }
+
+    .rodape-marca {
+        font-size: 28px;
+        font-weight: 600;
+    }
+
+    .rodape-colunas {
+        grid-column: 2;
+        grid-row: 1;
+        gap: clamp(24px, 5.56vw, 80px);
+    }
+
+    .rodape-colunas h2 {
+        margin-bottom: 12px;
+        font-size: 20px;
+        font-weight: 700;
+    }
+
+    .rodape-colunas ul {
+        gap: 12px;
+        font-size: 20px;
+    }
+
+    .rodape-divisor {
+        display: none;
+    }
 }
