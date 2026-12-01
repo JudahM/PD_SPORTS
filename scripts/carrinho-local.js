@@ -11,14 +11,14 @@ const Carrinho = (() => {
         if (/^https?:\/\//i.test(texto)) return texto;
         const local = texto.replace(/^(?:\.\.\/|\.\/|\/)+/, "");
         return /^assets\/Imagens\//i.test(local) && !local.split("/").includes("..")
-            ? local.replace(/^assets\/Imagens\//i, "Assets/Imagens/") : "";
+            ? local.replace(/^assets\/Imagens\//i, "assets/Imagens/") : "";
     }
 
     function caminhoImagem(produto, prefixo = "", imagemJaResolvida = false) {
         const origem = imagemJaResolvida ? produto.imagem : buscarImagemProduto(produto);
         const caminho = caminhoCanonico(origem);
         if (/^https?:\/\//i.test(caminho)) return caminho;
-        return prefixo + (caminho || "Assets/Imagens/Banner/banner.jpg");
+        return prefixo + (caminho || "assets/Imagens/Banner/banner.jpg");
     }
 
     function normalizar(item) {

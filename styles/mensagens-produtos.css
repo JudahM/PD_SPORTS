@@ -26,7 +26,7 @@
 }
 
 button:disabled {
-  cursor: wait;
+  cursor: not-allowed;
   opacity: 0.6;
 }
 
@@ -37,4 +37,12 @@ button:disabled {
   border-radius: 4px;
   background: #c6ff00;
   cursor: pointer;
+}
+
+#feedback-carrinho:empty, #contador-resultados:empty { display: none; }
+
+/* Movimento suave dos produtos ao rolar; o foco nunca fica invisível. */
+@media (prefers-reduced-motion: no-preference) {
+  .card-animado { opacity: 0; transform: translateY(12px); transition: opacity 260ms ease, transform 260ms ease; }
+  .card-animado.card-visivel, .card-animado:focus-within { opacity: 1; transform: none; }
 }

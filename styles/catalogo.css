@@ -644,3 +644,14 @@ button:disabled { opacity: .55; cursor: not-allowed; }
     font-size: 14px;
     overflow-wrap: anywhere;
 }
+
+/* Controles de busca e ordenação; grade original preservada. */
+.filtros-catalogo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; align-items: end; margin: 12px 0; }
+.campo-filtro { display: grid; gap: 4px; min-width: 0; }
+.campo-filtro label { font-size: 13px; font-weight: 700; }
+.campo-filtro select, #limpar-filtros { width: 100%; min-width: 0; min-height: 36px; padding: 6px 8px; border: 1px solid #aaa; border-radius: 4px; background: white; color: #111; font: inherit; font-size: 13px; }
+#limpar-filtros { cursor: pointer; grid-column: 1 / -1; }
+#limpar-filtros:hover { background: #c6ff00; }
+#contador-resultados { margin: 0 0 12px; font-size: 13px; color: #666; }
+.filtros-catalogo :focus-visible { outline: 2px solid #111; outline-offset: 2px; }
+@media (min-width: 768px) { .filtros-catalogo { grid-template-columns: minmax(0, 240px) minmax(0, 200px) auto; justify-content: start; } #limpar-filtros { grid-column: auto; } }

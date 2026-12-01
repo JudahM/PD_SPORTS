@@ -30,7 +30,7 @@
         const foto = card.querySelector("img");
         foto.src = Carrinho.caminhoImagem(item, "../", true);
         foto.alt = item.nome;
-        foto.onerror = () => { foto.onerror = null; foto.src = "../Assets/Imagens/Banner/banner.jpg"; };
+        foto.onerror = () => { foto.onerror = null; foto.src = "../assets/Imagens/Banner/banner.jpg"; };
         card.querySelector(".estoque-item").textContent = item.estoque > 0 ? `Estoque: ${item.estoque}` : "Produto indisponível";
         card.querySelector(".preco").textContent = Carrinho.moeda(Math.round(item.preco * 100) * item.quantidade / 100);
         card.querySelector(".preco-unitario").textContent = `${Carrinho.moeda(item.preco)} / un.`;
@@ -89,6 +89,7 @@
             avisar(acao === "remover" ? "Produto removido." : "Carrinho atualizado.");
         } catch (erro) { avisar(erro.message || "Não foi possível salvar o carrinho."); }
         renderizar();
+        renderizarRecomendacoes();
     }
 
     function renderizarRecomendacoes() {
@@ -100,6 +101,7 @@
             const card = template.content.cloneNode(true);
             card.querySelector("img").src = Carrinho.caminhoImagem(p, "../");
             card.querySelector("img").alt = p.nome;
+            card.querySelector("img").onerror = function () { this.onerror = null; this.src = "../assets/Imagens/Banner/banner.jpg"; };
             card.querySelector("h3").textContent = p.nome;
             card.querySelector(".marca").textContent = p.modalidade;
             card.querySelector(".preco").textContent = Carrinho.moeda(p.preco);

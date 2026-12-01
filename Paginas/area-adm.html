@@ -13,9 +13,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@200..900&family=Keania+One&display=swap" rel="stylesheet">
 
   <!-- CSS -->
-  <link rel="stylesheet" href="../Styles/global.css">
-  <link rel="stylesheet" href="../Styles/area-adm.css">
-  <link rel="stylesheet" href="../Styles/mensagens-produtos.css">
+  <link rel="stylesheet" href="../styles/global.css">
+  <link rel="stylesheet" href="../styles/area-adm.css">
+  <link rel="stylesheet" href="../styles/mensagens-produtos.css">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700&display=swap" rel="stylesheet">
 
   <!-- Scripts -->
@@ -24,7 +24,7 @@
   <script src="../scripts/imagens-produtos.js" defer></script>
   <script src="../scripts/admin-produtos.js" defer></script>
 </head>
-<body>
+<body data-pagina="admin">
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
   <!-- CABEÇALHO ADMINISTRATIVO -->
@@ -32,14 +32,14 @@
     <section class="admin-header__top" aria-label="Identificação e conta">
       <a class="brand-logo" href="../Index.html" aria-label="PD SPORTS — voltar à loja">PD SPORTS</a>
       <button class="account-button" type="button" aria-label="Minha conta">
-        <img src="../Assets/Icones/perfil.svg" alt="">
+        <img src="../assets/icones/perfil.svg" alt="">
       </button>
     </section>
 
     <p class="admin-header__title">Painel Administrativo</p>
 
     <a class="back-link" href="../Index.html">
-      <img src="../Assets/Icones/seta.svg" alt="">
+      <img src="../assets/icones/seta.svg" alt="">
       Voltar à loja
     </a>
   </header>
@@ -68,7 +68,7 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
       </a>
 
-      <button class="button button--outline produtos-repetir" id="atualizar-lista" type="button" hidden>
+      <button class="button button--outline produtos-repetir" id="atualizar-lista" type="button">
         Atualizar lista
       </button>
 
@@ -90,7 +90,7 @@
 
       <p id="mensagem-lista" class="mensagem-admin" role="status" aria-live="polite"></p>
 
-      <ul class="product-list"></ul>
+      <ul class="product-list" aria-busy="true"></ul>
 
       <template id="modelo-admin">
         <li>
@@ -129,7 +129,7 @@
           <section class="form-fields" aria-label="Campos principais do produto">
             <p class="form-field">
               <label for="nome-produto">Nome do produto <span aria-hidden="true">*</span></label>
-              <input id="nome-produto" name="nome" type="text" placeholder="Ex.: Camisa de Futebol" required>
+              <input id="nome-produto" name="nome" type="text" minlength="3" maxlength="100" placeholder="Ex.: Camisa de Futebol" required>
             </p>
 
             <p class="form-field">
@@ -139,7 +139,7 @@
 
             <p class="form-field">
               <label for="descricao-produto">Descrição <span aria-hidden="true">*</span></label>
-              <textarea id="descricao-produto" name="descricao" rows="1" placeholder="Descreva o produto e seus benefícios..." required></textarea>
+              <textarea id="descricao-produto" name="descricao" minlength="3" maxlength="2000" rows="1" placeholder="Descreva o produto e seus benefícios..." required></textarea>
             </p>
 
             <p class="form-field">
@@ -157,10 +157,22 @@
               <label for="modalidade-produto">Modalidade <span aria-hidden="true">*</span></label>
               <select id="modalidade-produto" name="modalidade" required>
                 <option value="" disabled selected>Selecione uma modalidade</option>
+                <option value="tenis">Tênis</option>
                 <option value="futebol">Futebol</option>
-                <option value="corrida">Corrida</option>
-                <option value="treino">Treino</option>
                 <option value="basquete">Basquete</option>
+                <option value="corrida">Corrida</option>
+                <option value="pilates">Pilates</option>
+                <option value="volei">Vôlei</option>
+                <option value="padel">Padel</option>
+                <option value="beach-tenis">Beach Tênis</option>
+                <option value="natacao">Natação</option>
+                <option value="ping-pong">Ping Pong</option>
+                <option value="tiro-ao-alvo">Tiro ao Alvo</option>
+                <option value="artes-marciais">Artes Marciais</option>
+                <option value="ciclismo">Ciclismo</option>
+                <option value="surf">Surf</option>
+                <option value="golf">Golf</option>
+                <option value="treino">Treino</option>
               </select>
             </p>
 
@@ -179,35 +191,162 @@
 
             <p class="form-field">
               <label for="imagem-url-produto">Imagem <span aria-hidden="true">*</span></label>
-              <input id="imagem-url-produto" name="imagem" type="text" list="imagens-locais" placeholder="Ex.: assets/Imagens/Futebol/camisa-de-futebol-masculina.jpg" required>
-              <datalist id="imagens-locais"></datalist>
+              <input id="imagem-url-produto" aria-describedby="image-order-help" name="imagem" type="text" list="imagens-locais" placeholder="Ex.: assets/Imagens/Futebol/camisa-de-futebol-masculina.jpg" required>
+              <datalist id="imagens-locais">
+                <option value="assets/Imagens/ArtesMarciais/aparador-de-chute.jpg"></option>
+                <option value="assets/Imagens/ArtesMarciais/caneleira-artes-marciais.jpg"></option>
+                <option value="assets/Imagens/ArtesMarciais/faixa-preta-artes-marciais.jpg"></option>
+                <option value="assets/Imagens/ArtesMarciais/kimono-jiu-jitsu-branco.jpg"></option>
+                <option value="assets/Imagens/ArtesMarciais/kimono-judo-azul.jpg"></option>
+                <option value="assets/Imagens/ArtesMarciais/luvas-de-mma-pretas.jpg"></option>
+                <option value="assets/Imagens/ArtesMarciais/manopla-de-foco.jpg"></option>
+                <option value="assets/Imagens/ArtesMarciais/protetor-bucal.jpg"></option>
+                <option value="assets/Imagens/ArtesMarciais/tatame-eva-preto.jpg"></option>
+                <option value="assets/Imagens/Basquete/bola-de-basquete-oficial.jpg"></option>
+                <option value="assets/Imagens/Basquete/faixa-de-cabeca-esportiva.jpg"></option>
+                <option value="assets/Imagens/Basquete/manguito-de-compressao-basquete.jpg"></option>
+                <option value="assets/Imagens/Basquete/meias-de-basquete-cano-alto.jpg"></option>
+                <option value="assets/Imagens/Basquete/mochila-esportiva-basquete.jpg"></option>
+                <option value="assets/Imagens/Basquete/regata-de-basquete-masculina.jpg"></option>
+                <option value="assets/Imagens/Basquete/shorts-de-basquete-feminino.jpg"></option>
+                <option value="assets/Imagens/Basquete/tenis-de-basquete-cano-alto-masculino.jpg"></option>
+                <option value="assets/Imagens/Basquete/tenis-de-basquete-feminino.jpg"></option>
+                <option value="assets/Imagens/BeachTenis/balde-bolas-beach-tenis.jpg"></option>
+                <option value="assets/Imagens/BeachTenis/bermuda-masculina-beach-tenis.jpg"></option>
+                <option value="assets/Imagens/BeachTenis/camisa-uv-feminina-beach-tenis.jpg"></option>
+                <option value="assets/Imagens/BeachTenis/mochila-termica-beach-tenis.jpg"></option>
+                <option value="assets/Imagens/BeachTenis/raquete-beach-tenis-azul.jpg"></option>
+                <option value="assets/Imagens/BeachTenis/raquete-beach-tenis-rosa.jpg"></option>
+                <option value="assets/Imagens/BeachTenis/rede-de-beach-tenis.jpg"></option>
+                <option value="assets/Imagens/BeachTenis/sapatilha-neoprene-beach-tenis.jpg"></option>
+                <option value="assets/Imagens/BeachTenis/viseira-esportiva-beach-tenis.jpg"></option>
+                <option value="assets/Imagens/Ciclismo/bicicleta-mountain-bike.jpg"></option>
+                <option value="assets/Imagens/Ciclismo/bicicleta-speed-carbono.jpg"></option>
+                <option value="assets/Imagens/Ciclismo/bomba-de-ar-ciclismo.jpg"></option>
+                <option value="assets/Imagens/Ciclismo/bretelle-de-ciclismo.jpg"></option>
+                <option value="assets/Imagens/Ciclismo/camisa-de-ciclismo.jpg"></option>
+                <option value="assets/Imagens/Ciclismo/capacete-de-ciclismo.jpg"></option>
+                <option value="assets/Imagens/Ciclismo/garrafa-de-ciclismo.jpg"></option>
+                <option value="assets/Imagens/Ciclismo/kit-ferramentas-ciclismo.jpg"></option>
+                <option value="assets/Imagens/Ciclismo/sapatilha-de-ciclismo.jpg"></option>
+                <option value="assets/Imagens/Corrida/camiseta-de-compressao-masculina.jpg"></option>
+                <option value="assets/Imagens/Corrida/cinto-de-hidratacao-corrida.jpg"></option>
+                <option value="assets/Imagens/Corrida/meias-de-corrida.jpg"></option>
+                <option value="assets/Imagens/Corrida/relogio-gps-corrida.jpg"></option>
+                <option value="assets/Imagens/Corrida/shorts-de-corrida-feminino.jpg"></option>
+                <option value="assets/Imagens/Corrida/tenis-de-corrida-feminino.jpg"></option>
+                <option value="assets/Imagens/Corrida/tenis-de-corrida-masculino.jpg"></option>
+                <option value="assets/Imagens/Corrida/top-esportivo-feminino.jpg"></option>
+                <option value="assets/Imagens/Corrida/viseira-de-corrida.jpg"></option>
+                <option value="assets/Imagens/Futebol/bola-de-futebol-profissional.jpg"></option>
+                <option value="assets/Imagens/Futebol/camisa-de-futebol-feminina.jpg"></option>
+                <option value="assets/Imagens/Futebol/camisa-de-futebol-masculina.jpg"></option>
+                <option value="assets/Imagens/Futebol/caneleiras-de-futebol.jpg"></option>
+                <option value="assets/Imagens/Futebol/chuteira-de-campo-unissex.jpg"></option>
+                <option value="assets/Imagens/Futebol/chuteira-society-feminina.jpg"></option>
+                <option value="assets/Imagens/Futebol/futebol.jpg"></option>
+                <option value="assets/Imagens/Futebol/luvas-de-goleiro-profissionais.jpg"></option>
+                <option value="assets/Imagens/Futebol/meiao-de-futebol-preto.jpg"></option>
+                <option value="assets/Imagens/Futebol/shorts-de-futebol-masculino.jpg"></option>
+                <option value="assets/Imagens/Golf/bolsa-de-golf.jpg"></option>
+                <option value="assets/Imagens/Golf/bone-de-golf-branco.jpg"></option>
+                <option value="assets/Imagens/Golf/caixa-bolas-de-golf.jpg"></option>
+                <option value="assets/Imagens/Golf/capa-taco-de-golf.jpg"></option>
+                <option value="assets/Imagens/Golf/carrinho-de-golf.jpg"></option>
+                <option value="assets/Imagens/Golf/conjunto-tacos-de-golf.jpg"></option>
+                <option value="assets/Imagens/Golf/luva-de-golf-branca.jpg"></option>
+                <option value="assets/Imagens/Golf/reparador-de-grama-golf.jpg"></option>
+                <option value="assets/Imagens/Golf/tees-de-madeira-golf.jpg"></option>
+                <option value="assets/Imagens/Natacao/bermuda-de-natacao-masculina.jpg"></option>
+                <option value="assets/Imagens/Natacao/flutuador-pull-buoy-natacao.jpg"></option>
+                <option value="assets/Imagens/Natacao/maio-de-natacao-feminino.jpg"></option>
+                <option value="assets/Imagens/Natacao/mochila-de-natacao.jpg"></option>
+                <option value="assets/Imagens/Natacao/oculos-de-natacao.jpg"></option>
+                <option value="assets/Imagens/Natacao/palmar-de-natacao.jpg"></option>
+                <option value="assets/Imagens/Natacao/prancha-de-natacao.jpg"></option>
+                <option value="assets/Imagens/Natacao/toalha-microfibra-natacao.jpg"></option>
+                <option value="assets/Imagens/Natacao/touca-de-natacao-silicone.jpg"></option>
+                <option value="assets/Imagens/Padel/camisa-tecnica-padel-masculina.jpg"></option>
+                <option value="assets/Imagens/Padel/protetor-raquete-de-padel.jpg"></option>
+                <option value="assets/Imagens/Padel/raquete-de-padel-feminina-turquesa.jpg"></option>
+                <option value="assets/Imagens/Padel/raquete-de-padel-preta-vermelha.jpg"></option>
+                <option value="assets/Imagens/Padel/raqueteira-termica-padel.jpg"></option>
+                <option value="assets/Imagens/Padel/saia-shorts-padel-feminina.jpg"></option>
+                <option value="assets/Imagens/Padel/tenis-de-padel-feminino.jpg"></option>
+                <option value="assets/Imagens/Padel/tenis-de-padel-masculino.jpg"></option>
+                <option value="assets/Imagens/Padel/tubo-bolas-de-padel.jpg"></option>
+                <option value="assets/Imagens/Pilates/anel-de-pilates.jpg"></option>
+                <option value="assets/Imagens/Pilates/bola-suica-de-pilates.jpg"></option>
+                <option value="assets/Imagens/Pilates/colchonete-de-pilates.jpg"></option>
+                <option value="assets/Imagens/Pilates/kit-faixas-elasticas-pilates.jpg"></option>
+                <option value="assets/Imagens/Pilates/legging-feminina-pilates.jpg"></option>
+                <option value="assets/Imagens/Pilates/meias-antiderrapantes-femininas-pilates.jpg"></option>
+                <option value="assets/Imagens/Pilates/meias-antiderrapantes-masculinas-pilates.jpg"></option>
+                <option value="assets/Imagens/Pilates/regata-masculina-pilates.jpg"></option>
+                <option value="assets/Imagens/Pilates/rolo-de-espuma-pilates.jpg"></option>
+                <option value="assets/Imagens/PingPong/capa-raquete-ping-pong.jpg"></option>
+                <option value="assets/Imagens/PingPong/cola-borracha-ping-pong.jpg"></option>
+                <option value="assets/Imagens/PingPong/kit-bolas-ping-pong.jpg"></option>
+                <option value="assets/Imagens/PingPong/kit-limpador-raquete.jpg"></option>
+                <option value="assets/Imagens/PingPong/mesa-de-ping-pong.jpg"></option>
+                <option value="assets/Imagens/PingPong/raquete-ping-pong-preta.jpg"></option>
+                <option value="assets/Imagens/PingPong/raquete-ping-pong-vermelha.jpg"></option>
+                <option value="assets/Imagens/PingPong/rede-ping-pong.jpg"></option>
+                <option value="assets/Imagens/PingPong/tenis-ping-pong.jpg"></option>
+                <option value="assets/Imagens/Surf/capa-refletiva-prancha.jpg"></option>
+                <option value="assets/Imagens/Surf/deck-antiderrapante-surf.jpg"></option>
+                <option value="assets/Imagens/Surf/leash-prancha-surf.jpg"></option>
+                <option value="assets/Imagens/Surf/parafina-de-surf.jpg"></option>
+                <option value="assets/Imagens/Surf/poncho-toalha-surf.jpg"></option>
+                <option value="assets/Imagens/Surf/prancha-surf-longboard.jpg"></option>
+                <option value="assets/Imagens/Surf/prancha-surf-shortboard.jpg"></option>
+                <option value="assets/Imagens/Surf/quilha-de-surf.jpg"></option>
+                <option value="assets/Imagens/Surf/roupa-de-borracha-wetsuit.jpg"></option>
+                <option value="assets/Imagens/Tenis/camisa-polo-tenis-masculina.jpg"></option>
+                <option value="assets/Imagens/Tenis/kit-overgrip-tenis.jpg"></option>
+                <option value="assets/Imagens/Tenis/raquete-de-tenis-profissional.jpg"></option>
+                <option value="assets/Imagens/Tenis/raqueteira-termica-tenis.jpg"></option>
+                <option value="assets/Imagens/Tenis/saia-plissada-tenis-feminina.jpg"></option>
+                <option value="assets/Imagens/Tenis/tenis-de-piso-rapido-masculino.jpg"></option>
+                <option value="assets/Imagens/Tenis/tenis-de-saibro-feminino.jpg"></option>
+                <option value="assets/Imagens/Tenis/tubo-bolas-de-tenis.jpg"></option>
+                <option value="assets/Imagens/Tenis/viseira-esportiva-tenis.jpg"></option>
+                <option value="assets/Imagens/TiroAoAlvo/alvo-de-papel.jpg"></option>
+                <option value="assets/Imagens/TiroAoAlvo/arco-recurvo.jpg"></option>
+                <option value="assets/Imagens/TiroAoAlvo/capa-para-carabina.jpg"></option>
+                <option value="assets/Imagens/TiroAoAlvo/carabina-de-pressao.jpg"></option>
+                <option value="assets/Imagens/TiroAoAlvo/chumbinhos-tiro-esportivo.jpg"></option>
+                <option value="assets/Imagens/TiroAoAlvo/flechas-de-carbono.jpg"></option>
+                <option value="assets/Imagens/TiroAoAlvo/oculos-de-protecao.jpg"></option>
+                <option value="assets/Imagens/TiroAoAlvo/protetor-de-braco-arquearia.jpg"></option>
+                <option value="assets/Imagens/TiroAoAlvo/suporte-tripe-arco.jpg"></option>
+                <option value="assets/Imagens/Volei/bola-de-volei-oficial.jpg"></option>
+                <option value="assets/Imagens/Volei/bolsa-esportiva-volei.jpg"></option>
+                <option value="assets/Imagens/Volei/camisa-de-volei-feminina.jpg"></option>
+                <option value="assets/Imagens/Volei/joelheira-de-volei.jpg"></option>
+                <option value="assets/Imagens/Volei/manguito-de-volei.jpg"></option>
+                <option value="assets/Imagens/Volei/oculos-esportivo-volei-praia.jpg"></option>
+                <option value="assets/Imagens/Volei/shorts-de-volei-masculino.jpg"></option>
+                <option value="assets/Imagens/Volei/tenis-de-volei-feminino.jpg"></option>
+                <option value="assets/Imagens/Volei/tenis-de-volei-masculino.jpg"></option>
+              </datalist>
             </p>
           </section>
         </fieldset>
 
         <fieldset class="product-images">
           <legend>Imagens</legend>
-          <p class="fieldset-description" id="image-order-help">A primeira imagem será a capa do produto.</p>
-
-          <label class="image-upload" for="imagens-produto">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"></path></svg>
-            <span>Toque para adicionar imagens</span>
-            <small id="image-format-help">JPG ou PNG · até 5 MB por imagem</small>
-            <input id="imagens-produto" name="imagens" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" multiple aria-describedby="image-order-help image-format-help">
-          </label>
-
-          <ol class="image-placeholders" aria-label="Espaços reservados para as imagens dos produtos">
-            <li>Imagem 1</li>
-            <li>Imagem 2</li>
-            <li>Imagem 3</li>
+          <p class="fieldset-description" id="image-order-help">Use o campo Imagem acima para informar uma URL pública ou um caminho do projeto. O upload será integrado posteriormente.</p>
+          <ol class="image-placeholders" aria-label="Prévia da imagem">
+            <li><img id="previa-imagem" alt="Prévia do produto" hidden><span id="estado-imagem">Prévia</span></li>
           </ol>
         </fieldset>
 
         <section class="form-actions" aria-label="Ações secundárias do formulário">
           <button class="button button--outline" id="cancelar-produto" type="button">Cancelar</button>
-          <button class="button button--outline" type="button">Salvar Rascunho</button>
+          <button class="button button--outline" id="salvar-rascunho" type="button">Salvar Rascunho</button>
         </section>
-        <button class="button button--primary register-button" type="submit">Cadastrar Produto</button>
+        <button class="button button--primary register-button" type="submit" disabled>Cadastrar Produto</button>
       </form>
     </section>
   </main>

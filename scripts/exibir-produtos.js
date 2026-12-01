@@ -26,6 +26,7 @@ const linksCategorias = document.querySelectorAll(".categorias-pilulas a");
 
 let carregandoProdutos = false;
 let produtosCarregados = false;
+let produtosJaConsultados = false;
 let todosProdutos = [];
 
 let caminhoRaiz = "";
@@ -74,6 +75,17 @@ function selecionarModalidade(modalidade) {
    RENDERIZAÇÃO DOS PRODUTOS
 ========================================= */
 
+// Reaparece ao retornar à área visível. Sem animação quando o usuário prefere movimento reduzido.
+const observadorCards = typeof IntersectionObserver === "function" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ? new IntersectionObserver(entradas => entradas.forEach(entrada => {
+        entrada.target.classList.toggle("card-visivel", entrada.isIntersecting);
+    }), { threshold: 0.04 }) : null;
+
+function limparCards() {
+    if (observadorCards) listaProdutos.querySelectorAll(".card-produto").forEach(card => observadorCards.unobserve(card));
+    listaProdutos.textContent = "";
+}
+
 function adicionarCard(produto) {
     const card = modeloProduto.content.cloneNode(true);
 
@@ -97,7 +109,7 @@ function adicionarCard(produto) {
 
     imagem.onerror = function () {
         this.onerror = null;
-        this.src = caminhoRaiz + "Assets/Imagens/Banner/banner.jpg";
+        this.src = caminhoRaiz + "assets/Imagens/Banner/banner.jpg";
         this.alt = "Imagem indisponível: " + produto.nome;
     };
 
@@ -124,6 +136,11 @@ function adicionarCard(produto) {
             }
         });
     });
+    const artigo = card.querySelector("article");
+    if (observadorCards) {
+        artigo.classList.add("card-animado");
+        observadorCards.observe(artigo);
+    }
     listaProdutos.appendChild(card);
 }
 
@@ -217,7 +234,7 @@ function aplicarFiltrosEOrdenacao() {
 
     // Limpeza da listagem anterior
 
-    listaProdutos.textContent = "";
+    limparCards();
 
     if (mensagemProdutos) {
         mensagemProdutos.textContent = "";
@@ -321,6 +338,7 @@ function configurarEventosBusca() {
                 const url = new URL(link.href, window.location.href);
                 const categoria = url.searchParams.get("categoria");
 
+                if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
                 if (categoria && selecionarModalidade(categoria)) {
                     event.preventDefault();
                     aplicarFiltrosEOrdenacao();
@@ -347,7 +365,7 @@ async function carregarProdutos() {
     carregandoProdutos = true;
     produtosCarregados = false;
 
-    listaProdutos.textContent = "";
+    limparCards();
     listaProdutos.setAttribute("aria-busy", "true");
 
     if (mensagemProdutos) {
@@ -378,11 +396,24 @@ async function carregarProdutos() {
             mensagemProdutos.textContent = "";
         }
 
-        listaProdutos.textContent = "";
+        limparCards();
 
         // CATÁLOGO
 
         if (pagina === "catalogo") {
+            if (filtroModalidade) {
+                const valores = new Set(Array.from(filtroModalidade.options, o => normalizarTexto(o.value)));
+                for (const produto of todosProdutos) {
+                    const modalidade = normalizarTexto(produto.modalidade);
+                    if (modalidade && !valores.has(modalidade)) {
+                        filtroModalidade.add(new Option(produto.modalidade, produto.modalidade));
+                        valores.add(modalidade);
+                    }
+                }
+                const categoriaUrl = new URLSearchParams(window.location.search).get("categoria");
+                if (!filtroModalidade.value && categoriaUrl && !produtosJaConsultados) selecionarModalidade(categoriaUrl);
+            }
+            produtosJaConsultados = true;
             produtosCarregados = true;
         }
 
@@ -435,7 +466,7 @@ async function carregarProdutos() {
 
         todosProdutos = [];
         produtosCarregados = false;
-        listaProdutos.textContent = "";
+        limparCards();
 
         const mensagem = erro.message ||
             "Não foi possível carregar os produtos no momento.";
@@ -459,7 +490,13 @@ async function carregarProdutos() {
     // Aplica os filtros após finalizar o carregamento
 
     if (pagina === "catalogo" && produtosCarregados) {
-        aplicarFiltrosEOrdenacao();
+        try { aplicarFiltrosEOrdenacao(); }
+        catch (erro) {
+            produtosCarregados = false;
+            limparCards();
+            if (mensagemProdutos) { mensagemProdutos.textContent = erro.message; mensagemProdutos.setAttribute("role", "alert"); }
+            if (repetirProdutos) repetirProdutos.hidden = false;
+        }
     }
 }
 

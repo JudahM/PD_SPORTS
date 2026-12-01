@@ -32,7 +32,7 @@ function buscarImagemProduto(produto) {
   return normalizarCaminhoImagem(produto.imagem);
 }
 
-// Aceita caminhos antigos com Assets/ e mantém a grafia registrada no Git.
+// Aceita caminhos antigos com assets/ e mantém a grafia registrada no Git.
 function normalizarCaminhoImagem(caminho) {
-  return caminho.replace(/^assets\/Imagens\//i, "assets/Imagens/");
+  return String(caminho || "").trim().replace(/^assets\/Imagens\//i, "assets/Imagens/");
 }

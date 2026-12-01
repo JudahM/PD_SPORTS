@@ -44,3 +44,12 @@ await excluirProduto(criado.id);
 Não envie `id` ao criar: a MockAPI gera esse campo. `preco` e `estoque` são números; `destaque` é um booleano. Para atualizar os cards após uma alteração, recarregue a página ou execute `await carregarProdutos()`.
 
 Nenhuma operação de criação, edição ou exclusão é executada automaticamente ao abrir as páginas. A carga dos 135 produtos e o segundo recurso ficaram para outra etapa.
+
+
+## Integração final (Develop, após PR #21)
+
+Abra `Index.html` pelo Live Server na raiz. O MockAPI continua sendo a única fonte de produtos; o carrinho usa `pd_sports_carrinho`. As pastas seguem os nomes registrados no Git: `assets/Imagens`, `assets/icones`, `styles`. Não mantenha duplicatas em maiúsculas.
+
+O catálogo possui filtros de modalidade e preço, pesquisa e contador. A área ADM aceita uma URL ou caminho de imagem, com prévia e rascunho local, mas não realiza upload. O botão Atualizar lista permite recuperar falhas. A Home e o catálogo animam os cards ao rolar, respeitando movimento reduzido.
+
+Teste manual: Home → catálogo → detalhes → adicionar → carrinho → alterar quantidade/remover/recarregar. Na ADM, crie, edite e exclua apenas um produto de teste. Não há baixa de estoque, frete, pagamento ou autenticação. Não exponha dados reais: o CRUD está aberto.
