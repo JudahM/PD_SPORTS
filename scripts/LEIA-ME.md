@@ -1,6 +1,6 @@
 # PD SPORTS — integração dos dois recursos de produtos
 
-Abra `Index.html` pelo Live Server, na raiz do projeto. As pastas seguem o Git: `assets/Imagens`, `assets/icones`, `styles`. Não mantenha duplicatas em maiúsculas.
+Abra `index.html` pelo Live Server, na raiz do projeto. As pastas seguem o Git: `assets/Imagens`, `assets/icones`, `styles`. Não mantenha duplicatas em maiúsculas.
 
 ## MockAPI
 
