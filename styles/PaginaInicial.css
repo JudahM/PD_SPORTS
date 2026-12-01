@@ -45,7 +45,7 @@ button {
     color: #FFFFFF;
     background-color: #111111;
     background-image: linear-gradient(rgba(17, 17, 17, 0.58), rgba(17, 17, 17, 0.58)),
-                      url("../Assets/Imagens/Banner/banner.jpg");
+                      url("../assets/Imagens/Banner/banner.jpg");
     background-position: center;
     background-size: cover;
 }

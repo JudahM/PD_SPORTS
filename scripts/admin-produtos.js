@@ -28,6 +28,7 @@ function bloquearAdmin(valor) {
     campos[i].disabled = valor;
   }
   formularioAdmin.setAttribute("aria-busy", String(valor));
+  listaAdmin.setAttribute("aria-busy", String(valor));
   botaoSalvar.disabled = valor || !listaAtualizada;
   const acoes = listaAdmin.querySelectorAll(".editar-produto, .excluir-produto");
   for (let i = 0; i < acoes.length; i++) {
@@ -83,6 +84,7 @@ function mostrarListaAdmin() {
     if (caminho.startsWith("assets/")) {
       caminho = "../" + caminho;
     }
+    imagem.loading = "lazy";
     imagem.src = caminho;
     imagem.alt = produto.nome;
     imagem.onerror = function () {
@@ -131,6 +133,7 @@ async function carregarAdmin() {
 
 function limparFormularioAdmin() {
   formularioAdmin.reset();
+  atualizarPreviaAdmin();
   idEmEdicao = "";
   document.querySelector("#registration-title").textContent = "Cadastrar Produto";
   botaoSalvar.textContent = "Cadastrar Produto";
@@ -149,6 +152,7 @@ function preencherFormulario(produto) {
   formularioAdmin.elements.categoria.value = produto.categoria;
   formularioAdmin.elements.modalidade.value = produto.modalidade;
   formularioAdmin.elements.imagem.value = buscarImagemProduto(produto);
+  atualizarPreviaAdmin();
   formularioAdmin.elements.destaque.value = "nao";
   if (produto.destaque === true) {
     formularioAdmin.elements.destaque.value = "sim";
@@ -218,6 +222,7 @@ async function salvarProdutoAdmin(evento) {
       produtosAdmin.push(salvo);
     }
     limparFormularioAdmin();
+    apagarRascunhoAdmin();
     atualizarCategorias();
     mostrarListaAdmin();
     mostrarMensagem(mensagemFormulario, "Produto salvo com sucesso na MockAPI.", false);
@@ -280,10 +285,56 @@ function filtrarListaAdmin() {
 buscaAdmin.oninput = filtrarListaAdmin;
 filtroCategoria.onchange = filtrarListaAdmin;
 
-const sugestoes = document.querySelector("#imagens-locais");
-for (const id in imagensProdutos) {
-  const opcao = document.createElement("option");
-  opcao.value = imagensProdutos[id];
-  sugestoes.appendChild(opcao);
+/* Prévia de URL ou caminho existente. Nenhum upload é realizado. */
+function atualizarPreviaAdmin() {
+  const imagem = document.querySelector("#previa-imagem");
+  const estado = document.querySelector("#estado-imagem");
+  const valor = normalizarCaminhoImagem(formularioAdmin.elements.imagem.value.trim());
+  imagem.hidden = true;
+  imagem.removeAttribute("src");
+  estado.hidden = false;
+  estado.textContent = valor ? "Imagem indisponível" : "Prévia";
+  if (!valor || !imagemPermitida(valor)) return;
+  imagem.onload = () => { imagem.hidden = false; estado.hidden = true; };
+  imagem.onerror = () => { imagem.hidden = true; estado.hidden = false; };
+  imagem.src = valor.startsWith("assets/") ? "../" + valor : valor;
 }
-carregarAdmin();
+formularioAdmin.elements.imagem.addEventListener("input", atualizarPreviaAdmin);
+
+/* Rascunho local, não grava produtos no MockAPI. */
+const CHAVE_RASCUNHO_ADMIN = "pd_sports_rascunho_admin";
+const camposRascunho = ["nome", "descricao", "preco", "estoque", "categoria", "modalidade", "imagem", "destaque"];
+function apagarRascunhoAdmin() {
+  try { localStorage.removeItem(CHAVE_RASCUNHO_ADMIN); } catch { /* armazenamento indisponível */ }
+}
+function salvarRascunhoAdmin() {
+  try {
+    const campos = Object.fromEntries(camposRascunho.map(campo => [campo, formularioAdmin.elements[campo].value]));
+    localStorage.setItem(CHAVE_RASCUNHO_ADMIN, JSON.stringify({ campos, id: idEmEdicao }));
+    mostrarMensagem(mensagemFormulario, "Rascunho salvo neste navegador.", false);
+  } catch { mostrarMensagem(mensagemFormulario, "Não foi possível salvar o rascunho.", true); }
+}
+function recuperarRascunhoAdmin() {
+  try {
+    const dados = JSON.parse(localStorage.getItem(CHAVE_RASCUNHO_ADMIN) || "null");
+    if (!dados || !dados.campos) return;
+    if (dados.id && !produtosAdmin.some(p => String(p.id) === String(dados.id))) {
+      mostrarMensagem(mensagemFormulario, "O produto do rascunho não está mais cadastrado.", true);
+      return;
+    }
+    idEmEdicao = dados.id ? String(dados.id) : "";
+    for (const campo of camposRascunho) {
+      const valor = dados.campos[campo];
+      if (typeof valor !== "string") continue;
+      if (["categoria", "modalidade"].includes(campo) && valor) adicionarOpcao(formularioAdmin.elements[campo], valor);
+      formularioAdmin.elements[campo].value = valor;
+    }
+    document.querySelector("#registration-title").textContent = idEmEdicao ? "Editar Produto" : "Cadastrar Produto";
+    botaoSalvar.textContent = idEmEdicao ? "Salvar alterações" : "Cadastrar Produto";
+    atualizarPreviaAdmin();
+    mostrarMensagem(mensagemFormulario, "Rascunho recuperado.", false);
+  } catch { mostrarMensagem(mensagemFormulario, "Não foi possível recuperar o rascunho.", true); }
+}
+document.querySelector("#salvar-rascunho").addEventListener("click", salvarRascunhoAdmin);
+document.querySelector("#cancelar-produto").addEventListener("click", apagarRascunhoAdmin);
+carregarAdmin().then(() => { if (listaAtualizada) recuperarRascunhoAdmin(); });

@@ -5,14 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PD Sports</title>
   <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@200..900&family=Keania+One&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="Styles/global.css">
-  <link rel="stylesheet" href="Styles/PaginaInicial.css">
+  <link rel="stylesheet" href="styles/global.css">
+  <link rel="stylesheet" href="styles/PaginaInicial.css">
 
   <script src="scripts/produtos-api.js" defer></script>
   <script src="scripts/imagens-produtos.js" defer></script>
   <script src="scripts/carrinho-local.js" defer></script>
   <script src="scripts/exibir-produtos.js" defer></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/mensagens-produtos.css">
 </head>
 
 <body data-pagina="home">
@@ -22,17 +23,17 @@
 
       <form class="barra-busca" role="search" aria-label="Buscar na loja" action="Paginas/catalogo.html" method="get">
         <button type="submit" class="botao-icone" aria-label="Pesquisar">
-          <img src="Assets/Icones/lupa-para-a-esquerda.svg" alt="" aria-hidden="true">
+          <img src="assets/icones/lupa-para-a-esquerda.svg" alt="" aria-hidden="true">
         </button>
         <input type="search" name="busca" placeholder="O que você está procurando?" aria-label="Buscar produtos">
       </form>
 
       <nav class="icones-acao" aria-label="Menu do usuário">
         <a href="Paginas/area-adm.html" class="botao-icone" aria-label="Minha conta">
-          <img src="Assets/Icones/perfil.svg" alt="" aria-hidden="true">
+          <img src="assets/icones/perfil.svg" alt="" aria-hidden="true">
         </a>
         <a href="Paginas/carrinho.html" class="botao-icone" aria-label="Carrinho">
-          <img src="Assets/Icones/carrinho.svg" alt="" aria-hidden="true">
+          <img src="assets/icones/carrinho.svg" alt="" aria-hidden="true">
         </a>
       </nav>
     </section>
@@ -75,28 +76,28 @@
       <div class="grade-esportes">
         <article class="card-esporte">
           <a href="Paginas/catalogo.html?categoria=corrida">
-            <img src="Assets/Imagens/Banner/banner.jpg" alt="">
+            <img src="assets/Imagens/Banner/banner.jpg" alt="">
             <h3>Corrida</h3>
           </a>
         </article>
 
         <article class="card-esporte">
           <a href="Paginas/catalogo.html?categoria=futebol">
-            <img src="Assets/Imagens/Home/esporte-futebol.jpg" alt="">
+            <img src="assets/Imagens/Home/esporte-futebol.jpg" alt="">
             <h3>Futebol</h3>
           </a>
         </article>
 
         <article class="card-esporte">
           <a href="Paginas/catalogo.html?categoria=basquete">
-            <img src="Assets/Imagens/Home/esporte-basquete.jpg" alt="">
+            <img src="assets/Imagens/Home/esporte-basquete.jpg" alt="">
             <h3>Basquete</h3>
           </a>
         </article>
 
         <article class="card-esporte">
           <a href="Paginas/catalogo.html?categoria=volei">
-            <img src="Assets/Imagens/Home/esporte-volei.jpg" alt="">
+            <img src="assets/Imagens/Home/esporte-volei.jpg" alt="">
             <h3>Vôlei</h3>
           </a>
         </article>
@@ -108,17 +109,17 @@
     <section class="secao-home secao-produtos" id="destaques" aria-labelledby="titulo-produtos">
       <h2 id="titulo-produtos" class="titulo-secao">Produtos em destaque</h2>
       <p id="mensagem-produtos" role="status"></p>
-      <button id="repetir-produtos" type="button" hidden>Tentar novamente</button>
+      <button id="repetir-produtos" class="produtos-repetir" type="button" hidden>Tentar novamente</button>
       <p id="feedback-carrinho" role="status" aria-live="polite"></p>
       <div class="grade-produtos" id="lista-produtos"></div>
       <template id="modelo-produto">
         <article class="card-produto">
           <figure class="imagem-produto">
             <a href="Paginas/detalhes.html">
-              <img src="Assets/Imagens/Futebol/chuteira-de-campo-unissex.jpg" alt="Chuteira de campo" loading="lazy">
+              <img src="assets/Imagens/Futebol/chuteira-de-campo-unissex.jpg" alt="Chuteira de campo" loading="lazy">
             </a>
             <button type="button" class="btn-carrinho" aria-label="Adicionar chuteira de campo ao carrinho">
-              <img src="Assets/Icones/carrinho.svg" alt="">
+              <img src="assets/icones/carrinho.svg" alt="">
             </button>
           </figure>
           <h3><a href="Paginas/detalhes.html">Chuteira de campo</a></h3>
@@ -136,7 +137,7 @@
         <article class="card-outfit">
           <a href="Paginas/catalogo.html?categoria=corrida">
             <figure class="imagem-outfit">
-              <img src="Assets/Imagens/Home/outfit-corrida.jpg" alt="Corredores em uma pista de atletismo" loading="lazy">
+              <img src="assets/Imagens/Home/outfit-corrida.jpg" alt="Corredores em uma pista de atletismo" loading="lazy">
             </figure>
             <h3>Para correr</h3>
             <p>Leveza a cada passo</p>

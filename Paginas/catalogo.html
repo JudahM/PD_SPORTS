@@ -5,14 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PD Sports</title>
     <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@200..900&family=Keania+One&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../Styles/global.css">
-    <link rel="stylesheet" href="../Styles/catalogo.css">
+    <link rel="stylesheet" href="../styles/global.css">
+    <link rel="stylesheet" href="../styles/catalogo.css">
 
     <script src="../scripts/produtos-api.js" defer></script>
     <script src="../scripts/imagens-produtos.js" defer></script>
     <script src="../scripts/carrinho-local.js" defer></script>
     <script src="../scripts/exibir-produtos.js" defer></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles/mensagens-produtos.css">
 </head>
 
 <body data-pagina="catalogo">
@@ -22,17 +23,17 @@
 
       <form class="barra-busca" role="search" aria-label="Buscar na loja" action="catalogo.html" method="get">
         <button type="submit" class="botao-icone" aria-label="Pesquisar">
-          <img src="../Assets/Icones/lupa-para-a-esquerda.svg" alt="" aria-hidden="true">
+          <img src="../assets/icones/lupa-para-a-esquerda.svg" alt="" aria-hidden="true">
         </button>
         <input type="search" name="busca" placeholder="O que você está procurando?" aria-label="Buscar produtos">
       </form>
 
       <nav class="icones-acao" aria-label="Menu do usuário">
         <a href="area-adm.html" class="botao-icone" aria-label="Minha conta">
-          <img src="../Assets/Icones/perfil.svg" alt="" aria-hidden="true">
+          <img src="../assets/icones/perfil.svg" alt="" aria-hidden="true">
         </a>
         <a href="carrinho.html" class="botao-icone" aria-label="Carrinho">
-          <img src="../Assets/Icones/carrinho.svg" alt="" aria-hidden="true">
+          <img src="../assets/icones/carrinho.svg" alt="" aria-hidden="true">
         </a>
       </nav>
     </section>
@@ -66,9 +67,43 @@
     <section class="secao-produtos" id="destaques" aria-labelledby="titulo-produtos">
       <h1 id="titulo-produtos">Produtos</h1>
       <p class="aviso-catalogo" id="mensagem-produtos" role="status"></p>
-      <button id="repetir-produtos" type="button" hidden>Tentar novamente</button>
+      <button id="repetir-produtos" class="produtos-repetir" type="button" hidden>Tentar novamente</button>
       <p id="feedback-carrinho" role="status" aria-live="polite"></p>
 
+      <!-- Controles da busca e ordenação -->
+      <div class="filtros-catalogo" aria-label="Filtros do catálogo">
+        <div class="campo-filtro">
+          <label for="filtro-modalidade">Modalidade</label>
+          <select id="filtro-modalidade">
+            <option value="">Todas as modalidades</option>
+                <option value="tenis">Tênis</option>
+                <option value="futebol">Futebol</option>
+                <option value="basquete">Basquete</option>
+                <option value="corrida">Corrida</option>
+                <option value="pilates">Pilates</option>
+                <option value="volei">Vôlei</option>
+                <option value="padel">Padel</option>
+                <option value="beach-tenis">Beach Tênis</option>
+                <option value="natacao">Natação</option>
+                <option value="ping-pong">Ping Pong</option>
+                <option value="tiro-ao-alvo">Tiro ao Alvo</option>
+                <option value="artes-marciais">Artes Marciais</option>
+                <option value="ciclismo">Ciclismo</option>
+                <option value="surf">Surf</option>
+                <option value="golf">Golf</option>
+          </select>
+        </div>
+        <div class="campo-filtro">
+          <label for="ordenar-preco">Ordenar por</label>
+          <select id="ordenar-preco">
+            <option value="padrao">Padrão</option>
+            <option value="menor-preco">Menor preço</option>
+            <option value="maior-preco">Maior preço</option>
+          </select>
+        </div>
+        <button id="limpar-filtros" type="button">Limpar filtros</button>
+      </div>
+      <p id="contador-resultados" role="status"></p>
       <section class="grade-produtos" id="lista-produtos" aria-label="Produtos"></section>
 
       <!-- MODELO PARA O JAVASCRIPT: apenas um produto -->
@@ -76,10 +111,10 @@
         <article class="card-produto">
           <figure>
             <a href="detalhes.html">
-              <img src="../Assets/Imagens/Tenis/tenis-de-saibro-feminino.jpg" alt="" loading="lazy">
+              <img src="../assets/Imagens/Tenis/tenis-de-saibro-feminino.jpg" alt="" loading="lazy">
             </a>
             <button type="button" class="btn-carrinho" aria-label="Adicionar ao carrinho">
-              <img src="../Assets/Icones/carrinho.svg" alt="">
+              <img src="../assets/icones/carrinho.svg" alt="">
             </button>
           </figure>
           <h3><a href="detalhes.html"></a></h3>

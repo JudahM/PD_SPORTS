@@ -824,10 +824,7 @@ select {
     grid-column: 1 / -1;
   }
 
-  /* Esconde "Destaque" no desktop igual ao Figma */
-  .form-field:nth-child(6) {
-    display: none;
-  }
+
 
   .form-field input,
   .form-field textarea,
@@ -1028,3 +1025,13 @@ select {
         display: none;
     }
 }
+
+/* Integração do formulário administrativo */
+#atualizar-lista { margin-top: 8px; }
+.product-images .image-placeholders { grid-template-columns: minmax(0, 1fr); }
+.product-images .image-placeholders li { min-height: 100px; padding: 8px; }
+#previa-imagem { width: 100%; max-height: 220px; object-fit: contain; }
+#estado-imagem { text-align: center; overflow-wrap: anywhere; }
+.product-card h3 { overflow-wrap: anywhere; }
+.product-card__details { flex-wrap: wrap; }
+[hidden] { display: none !important; }

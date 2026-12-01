@@ -63,7 +63,7 @@ function renderizarDetalhes(produto) {
   imgPrincipal.alt = nome;
   imgPrincipal.onerror = () => {
     imgPrincipal.onerror = null;
-    imgPrincipal.src = "../Assets/Imagens/Banner/banner.jpg";
+    imgPrincipal.src = "../assets/Imagens/Banner/banner.jpg";
   };
 
   breadcrumbModalidade.textContent = modalidade;
