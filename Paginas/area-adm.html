@@ -124,7 +124,7 @@
 
             <p class="form-field">
               <label for="imagem-url-produto">Imagem <span aria-hidden="true">*</span></label>
-              <input id="imagem-url-produto" aria-describedby="image-order-help" name="imagem" type="text" list="imagens-locais" placeholder="Ex.: assets/Imagens/Futebol/camisa-de-futebol-masculina.jpg" required>
+              <input id="imagem-url-produto" aria-describedby="image-order-help" name="imagem" type="text" placeholder="https://pd-sports-three.vercel.app/assets/Imagens/Futebol/camisa-de-futebol-masculina.jpg" required>
               <datalist id="imagens-locais">
                 <option value="assets/Imagens/ArtesMarciais/aparador-de-chute.jpg"></option>
                 <option value="assets/Imagens/ArtesMarciais/caneleira-artes-marciais.jpg"></option>
@@ -269,7 +269,7 @@
 
         <fieldset class="product-images">
           <legend>Imagens</legend>
-          <p class="fieldset-description" id="image-order-help">Use o campo Imagem acima para informar uma URL pública ou um caminho do projeto. O upload será integrado posteriormente.</p>
+          <p class="fieldset-description" id="image-order-help">Informe uma URL pública da imagem. Caminhos em assets/Imagens/ são convertidos para o endereço do site no Vercel ao salvar. Este campo não faz upload.</p>
           <ol class="image-placeholders" aria-label="Prévia da imagem">
             <li><img id="previa-imagem" alt="Prévia do produto" hidden><span id="estado-imagem">Prévia</span></li>
           </ol>

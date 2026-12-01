@@ -29,6 +29,25 @@ O formulário vem primeiro, seguido dos filtros, indicadores e grade de produtos
 4. Na ADM, cadastre, edite e exclua apenas um produto de teste. Confira o recurso correto.
 5. Teste a interface mobile e desktop.
 
-Testes automatizados sem acesso à API real: `node --test tests/recursos-carrinho.test.cjs`.
+Testes das imagens sem acesso à API real: `node --test tests/imagens-produtos.test.cjs`.
 
 A área administrativa continua aberta, sem autenticação. Use dados fictícios. Não publique como loja real com pagamentos.
+
+
+## Imagens publicadas no Vercel
+
+Os produtos continuam vindo dos recursos Produtos e Produtos-02. A imagem exibida vem
+exclusivamente do campo `imagem` de cada registro, sem substituir produtos por ID.
+O navegador baixa o arquivo no endereço retornado pela API; a MockAPI armazena a URL,
+não o arquivo de imagem. Banners e imagens de navegação continuam sendo conteúdo do site.
+
+Exemplo do campo imagem:
+`https://pd-sports-three.vercel.app/assets/Imagens/Futebol/bola-de-futebol-profissional.jpg`
+
+O painel converte caminhos em `assets/Imagens/` para URLs públicas antes de salvar,
+inclusive quando aberto no Live Server. URLs HTTP(S) já completas são preservadas.
+Os nomes das pastas e arquivos precisam respeitar maiúsculas e minúsculas.
+Para mudar o domínio no futuro, ajuste URL_SITE_IMAGENS e os endereços salvos na API.
+Uma imagem inválida não é substituída pela imagem de outro produto; a loja apresenta
+seu aviso/fallback de imagem indisponível.
+
