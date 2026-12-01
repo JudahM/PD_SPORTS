@@ -140,7 +140,6 @@ function preencherFormulario(produto) {
   if (ocupado || !listaAtualizada) return;
   limparFormularioAdmin();
   idEmEdicao = produto.id;
-  // Os registros de teste têm categorias e modalidades genéricas.
   adicionarOpcao(formularioAdmin.elements.categoria, produto.categoria);
   adicionarOpcao(formularioAdmin.elements.modalidade, produto.modalidade);
   formularioAdmin.elements.nome.value = produto.nome;
@@ -186,6 +185,16 @@ async function salvarProdutoAdmin(evento) {
     return;
   }
 
+  if (idEmEdicao) {
+    const confirmouEdicao = window.confirm(
+      "Confirmar alterações no produto \"" + produto.nome + "\" (ID: " + idEmEdicao + ")?"
+    );
+    if (!confirmouEdicao) {
+      mostrarMensagem(mensagemFormulario, "Edição cancelada.", false);
+      return;
+    }
+  }
+
   bloquearAdmin(true);
   mostrarMensagem(mensagemFormulario, "Salvando produto...", false);
   try {
@@ -213,7 +222,6 @@ async function salvarProdutoAdmin(evento) {
     mostrarListaAdmin();
     mostrarMensagem(mensagemFormulario, "Produto salvo com sucesso na MockAPI.", false);
   } catch (erro) {
-    // Mantém os campos preenchidos quando o salvamento falha.
     if (erro.requerAtualizacao) {
       listaAtualizada = false;
       mostrarMensagem(mensagemLista, "Atualize a lista e confira se a alteração já ocorreu antes de repetir.", true);
@@ -279,4 +287,3 @@ for (const id in imagensProdutos) {
   sugestoes.appendChild(opcao);
 }
 carregarAdmin();
-
