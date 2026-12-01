@@ -15,19 +15,26 @@
   <!-- CSS -->
   <link rel="stylesheet" href="../Styles/global.css">
   <link rel="stylesheet" href="../Styles/area-adm.css">
+  <link rel="stylesheet" href="../Styles/mensagens-produtos.css">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Scripts -->
+  <script src="../scripts/validar-produto.js" defer></script>
+  <script src="../scripts/produtos-api.js" defer></script>
+  <script src="../scripts/imagens-produtos.js" defer></script>
+  <script src="../scripts/admin-produtos.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
   <!-- CABEÇALHO ADMINISTRATIVO -->
   <header class="admin-header">
-    <div class="admin-header__top">
+    <section class="admin-header__top" aria-label="Identificação e conta">
       <a class="brand-logo" href="../Index.html" aria-label="PD SPORTS — voltar à loja">PD SPORTS</a>
       <button class="account-button" type="button" aria-label="Minha conta">
         <img src="../Assets/Icones/perfil.svg" alt="">
       </button>
-    </div>
+    </section>
 
     <p class="admin-header__title">Painel Administrativo</p>
 
@@ -45,18 +52,14 @@
       </header>
 
       <form class="catalog-filters" role="search">
-        <div class="catalog-search">
+        <span class="catalog-search">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m16 16 5 5"></path></svg>
           <label class="visually-hidden" for="product-search">Buscar produto ou ID</label>
           <input id="product-search" name="busca" type="search" placeholder="Buscar produto ou ID">
-        </div>
+        </span>
         <label class="visually-hidden" for="category-filter">Filtrar por categoria</label>
         <select class="category-filter" id="category-filter" name="categoria">
           <option value="">Categoria</option>
-          <option value="camisas">Camisas</option>
-          <option value="shorts">Shorts</option>
-          <option value="calcados">Calçados</option>
-          <option value="acessorios">Acessórios</option>
         </select>
       </form>
 
@@ -65,40 +68,48 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
       </a>
 
+      <button class="button button--outline produtos-repetir" id="atualizar-lista" type="button" hidden>
+        Atualizar lista
+      </button>
+
       <dl class="catalog-statistics" aria-label="Resumo do catálogo">
-        <div class="statistic-card">
+        <section class="statistic-card" aria-label="Total de produtos">
           <dt>Total de Produtos</dt>
-          <dd>3</dd>
-        </div>
-        <div class="statistic-card">
+          <dd id="total-produtos">0</dd>
+        </section>
+        <section class="statistic-card" aria-label="Estoque baixo">
           <dt>Estoque Baixo</dt>
-          <dd>1</dd>
-        </div>
+          <dd id="estoque-baixo">0</dd>
+        </section>
       </dl>
 
       <header class="catalog-results">
-        <h2>3 produtos</h2>
+        <h2 id="quantidade-produtos">0 produtos</h2>
         <p>Mais recentes</p>
       </header>
 
-      <ul class="product-list">
+      <p id="mensagem-lista" class="mensagem-admin" role="status" aria-live="polite"></p>
+
+      <ul class="product-list"></ul>
+
+      <template id="modelo-admin">
         <li>
-          <article class="product-card" aria-labelledby="product-title">
-            <img class="product-card__image" src="../Assets/Imagens/Futebol/camisa-de-futebol-masculina.jpg" alt="Camisa de futebol branca com detalhes azuis nos ombros e cinco estrelas no peito" width="680" height="310">
-            <div class="product-card__content">
-              <h3 id="product-title">Camisa de Futebol</h3>
-              <div class="product-card__details">
-                <p class="product-card__price">R$ 129,90</p>
-                <p class="product-card__stock">Estoque: 24 unidades</p>
-              </div>
-              <div class="product-card__actions">
-                <a class="button button--outline" href="#nome-produto">Editar</a>
-                <button class="button button--outline" type="button">Excluir</button>
-              </div>
-            </div>
+          <article class="product-card">
+            <img class="product-card__image" src="" alt="" width="680" height="310">
+            <section class="product-card__content" aria-label="Detalhes do produto">
+              <h3></h3>
+              <section class="product-card__details" aria-label="Preço e estoque">
+                <p class="product-card__price"></p>
+                <p class="product-card__stock"></p>
+              </section>
+              <section class="product-card__actions" aria-label="Ações do produto">
+                <button class="button button--outline editar-produto" type="button">Editar</button>
+                <button class="button button--outline excluir-produto" type="button">Excluir</button>
+              </section>
+            </section>
           </article>
         </li>
-      </ul>
+      </template>
     </section>
 
     <section class="product-registration" id="cadastro-produto" aria-labelledby="registration-title">
@@ -108,28 +119,30 @@
         <small>* Campos obrigatórios</small>
       </header>
 
-      <form class="product-form">
+      <p id="mensagem-formulario" class="mensagem-admin" role="status" aria-live="polite"></p>
+
+      <form class="product-form" novalidate>
         <fieldset class="product-information">
           <legend>Informações</legend>
           <p class="fieldset-description">Os dados principais que o cliente vai encontrar.</p>
 
-          <div class="form-fields">
-            <div class="form-field">
+          <section class="form-fields" aria-label="Campos principais do produto">
+            <p class="form-field">
               <label for="nome-produto">Nome do produto <span aria-hidden="true">*</span></label>
               <input id="nome-produto" name="nome" type="text" placeholder="Ex.: Camisa de Futebol" required>
-            </div>
+            </p>
 
-            <div class="form-field">
-              <label for="preco-produto">Preço</label>
-              <input id="preco-produto" name="preco" type="text" inputmode="decimal" placeholder="Ex.: R$ 290,00">
-            </div>
+            <p class="form-field">
+              <label for="preco-produto">Preço <span aria-hidden="true">*</span></label>
+              <input id="preco-produto" name="preco" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Ex.: 290.00" required>
+            </p>
 
-            <div class="form-field">
+            <p class="form-field">
               <label for="descricao-produto">Descrição <span aria-hidden="true">*</span></label>
               <textarea id="descricao-produto" name="descricao" rows="1" placeholder="Descreva o produto e seus benefícios..." required></textarea>
-            </div>
+            </p>
 
-            <div class="form-field">
+            <p class="form-field">
               <label for="categoria-produto">Categoria <span aria-hidden="true">*</span></label>
               <select id="categoria-produto" name="categoria" required>
                 <option value="" disabled selected>Selecione uma categoria</option>
@@ -138,9 +151,9 @@
                 <option value="calcados">Calçados</option>
                 <option value="acessorios">Acessórios</option>
               </select>
-            </div>
+            </p>
 
-            <div class="form-field">
+            <p class="form-field">
               <label for="modalidade-produto">Modalidade <span aria-hidden="true">*</span></label>
               <select id="modalidade-produto" name="modalidade" required>
                 <option value="" disabled selected>Selecione uma modalidade</option>
@@ -149,17 +162,27 @@
                 <option value="treino">Treino</option>
                 <option value="basquete">Basquete</option>
               </select>
-            </div>
+            </p>
 
-            <div class="form-field">
+            <p class="form-field">
               <label for="destaque-produto">Destaque</label>
               <select id="destaque-produto" name="destaque">
-                <option value="" disabled selected>Deixar em destaque ?</option>
+                <option value="nao" selected>Não</option>
                 <option value="sim">Sim</option>
-                <option value="nao">Não</option>
               </select>
-            </div>
-          </div>
+            </p>
+
+            <p class="form-field">
+              <label for="estoque-produto">Estoque <span aria-hidden="true">*</span></label>
+              <input id="estoque-produto" name="estoque" type="number" min="0" step="1" placeholder="Ex.: 20" required>
+            </p>
+
+            <p class="form-field">
+              <label for="imagem-url-produto">Imagem <span aria-hidden="true">*</span></label>
+              <input id="imagem-url-produto" name="imagem" type="text" list="imagens-locais" placeholder="Ex.: assets/Imagens/Futebol/camisa-de-futebol-masculina.jpg" required>
+              <datalist id="imagens-locais"></datalist>
+            </p>
+          </section>
         </fieldset>
 
         <fieldset class="product-images">
@@ -180,17 +203,17 @@
           </ol>
         </fieldset>
 
-        <div class="form-actions">
-          <button class="button button--outline" type="reset">Cancelar</button>
-          <button class="button button--primary" type="button">Salvar Rascunho</button>
-        </div>
-        <button class="button button--primary register-button" type="button">Cadastrar Produto</button>
+        <section class="form-actions" aria-label="Ações secundárias do formulário">
+          <button class="button button--outline" id="cancelar-produto" type="button">Cancelar</button>
+          <button class="button button--outline" type="button">Salvar Rascunho</button>
+        </section>
+        <button class="button button--primary register-button" type="submit">Cadastrar Produto</button>
       </form>
     </section>
   </main>
 
   <footer class="rodape">
-    <div class="rodape-conteudo">
+    <section class="rodape-conteudo" aria-label="Conteúdo do rodapé">
       <section class="rodape-colunas" aria-label="Links do rodapé">
         <nav aria-label="Minha Conta">
           <h2>Minha Conta</h2>
@@ -222,7 +245,7 @@
           <a href="#">Termos de uso</a>
         </nav>
       </section>
-    </div>
+    </section>
   </footer>
 </body>
 </html>
