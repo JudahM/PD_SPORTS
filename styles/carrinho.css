@@ -1012,3 +1012,21 @@ img {
         display: none;
     }
 }
+
+/* Estados funcionais do carrinho */
+[hidden] { display: none !important; }
+button:disabled { opacity: .55; cursor: not-allowed; }
+#feedback-carrinho:not(:empty), #mensagem-produtos:not(:empty) {
+    margin: 8px 0;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.lista-itens-carrinho { display: grid; gap: inherit; min-width: 0; }
+#secao-salvos { display: grid; gap: 12px; margin-top: 16px; }
+#estado-api-carrinho:not(:empty) { margin-top: 12px; font-size: 14px; color: #666; }
+#mensagem-carrinho { margin-top: 12px; overflow-wrap: anywhere; font-size: 14px; }
+#atualizar-carrinho { text-decoration: underline; margin: 8px 0; font-size: 14px; }
+#carrinho-vazio { padding: 12px 0; }
+#carrinho-vazio a { text-decoration: underline; }
+.item-carrinho-compra .preco, .resumo-pedido dd { white-space: normal; overflow-wrap: anywhere; }

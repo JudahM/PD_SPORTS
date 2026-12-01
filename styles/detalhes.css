@@ -996,3 +996,12 @@ img {
         display: none;
     }
 }
+
+/* Estados funcionais do carrinho */
+[hidden] { display: none !important; }
+button:disabled { opacity: .55; cursor: not-allowed; }
+#feedback-carrinho:not(:empty), #mensagem-produtos:not(:empty) {
+    margin: 8px 0;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
