@@ -123,6 +123,15 @@ const Carrinho = (() => {
         return itens;
     }
 
+    // Finaliza apenas os itens selecionados e disponíveis; preserva salvos e não selecionados.
+    function finalizar() {
+        const itens = ler();
+        if (!calcular(itens).quantidade) throw new Error("Selecione produtos disponíveis para finalizar.");
+        const restantes = itens.filter(item => item.salvo || !item.selecionado || item.estoque < item.quantidade);
+        salvar(restantes);
+        return restantes;
+    }
+
     function calcular(itens) {
         // Trabalha em centavos para evitar erros de ponto flutuante.
         const selecionados = itens.filter((item) => !item.salvo && item.selecionado && item.estoque >= item.quantidade);
@@ -130,5 +139,5 @@ const Carrinho = (() => {
         return { quantidade: selecionados.reduce((total, item) => total + item.quantidade, 0), subtotal: centavos / 100 };
     }
 
-    return { ler, salvar, adicionar, quantidade, remover, selecionar, guardar, atualizarProdutos, calcular, moeda, caminhoImagem };
+    return { ler, salvar, adicionar, quantidade, remover, selecionar, guardar, atualizarProdutos, finalizar, calcular, moeda, caminhoImagem };
 })();

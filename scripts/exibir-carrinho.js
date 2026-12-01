@@ -4,7 +4,6 @@
     const salvos = document.querySelector("#lista-salvos");
     const modelo = document.querySelector("#modelo-item-carrinho");
     const mensagem = document.querySelector("#mensagem-carrinho");
-    const atualizar = document.querySelector("#atualizar-carrinho");
     const estadoApi = document.querySelector("#estado-api-carrinho");
     const finalizar = document.querySelector("#finalizar-carrinho");
     let itens = [];
@@ -44,6 +43,8 @@
         const guardar = card.querySelector("[data-acao='guardar']");
         guardar.textContent = item.salvo ? "Mover para carrinho" : "Salvar para depois";
         guardar.disabled = item.salvo && item.estoque < item.quantidade;
+        card.querySelector("[data-acao='remover']").setAttribute("aria-label", `Excluir ${item.nome} do carrinho`);
+        guardar.setAttribute("aria-label", `${guardar.textContent}: ${item.nome}`);
         return card;
     }
 
@@ -114,7 +115,6 @@
     async function carregar() {
         if (consultando) return;
         consultando = true;
-        atualizar.disabled = true;
         apiConfirmada = false;
         estadoApi.textContent = "Conferindo dados no MockAPI...";
         try {
@@ -126,13 +126,12 @@
             produtosRecomendados = produtos;
             apiConfirmada = true;
             estadoApi.textContent = "";
-            avisar("Preços e estoque atualizados.");
+            avisar("");
         } catch (erro) {
             estadoApi.textContent = "Modo provisório: preços e estoque não confirmados.";
             avisar("Não foi possível atualizar pela API. Os valores salvos são provisórios. " + (erro.message || ""));
         } finally {
             consultando = false;
-            atualizar.disabled = false;
             renderizar();
             renderizarRecomendacoes();
         }
@@ -142,9 +141,15 @@
         el.addEventListener("click", executar);
         el.addEventListener("change", executar);
     });
-    atualizar.addEventListener("click", carregar);
     finalizar.addEventListener("click", () => {
-        avisar("Total calculado. Pagamento e frete serão integrados em outra etapa; nenhum pedido foi realizado.");
+        if (consultando || !apiConfirmada) return;
+        try {
+            itens = Carrinho.finalizar();
+            avisar("");
+            renderizar();
+            renderizarRecomendacoes();
+            document.querySelector("#modal-compra").showModal();
+        } catch (erro) { avisar(erro.message || "Não foi possível finalizar a compra."); }
     });
     window.addEventListener("storage", (event) => {
         if (event.key === "pd_sports_carrinho" || event.key === null) carregar();

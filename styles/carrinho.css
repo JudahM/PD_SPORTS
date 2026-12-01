@@ -1026,7 +1026,22 @@ button:disabled { opacity: .55; cursor: not-allowed; }
 #secao-salvos { display: grid; gap: 12px; margin-top: 16px; }
 #estado-api-carrinho:not(:empty) { margin-top: 12px; font-size: 14px; color: #666; }
 #mensagem-carrinho { margin-top: 12px; overflow-wrap: anywhere; font-size: 14px; }
-#atualizar-carrinho { text-decoration: underline; margin: 8px 0; font-size: 14px; }
 #carrinho-vazio { padding: 12px 0; }
 #carrinho-vazio a { text-decoration: underline; }
 .item-carrinho-compra .preco, .resumo-pedido dd { white-space: normal; overflow-wrap: anywhere; }
+
+/* Ações do item sempre reconhecíveis como clicáveis. */
+.item-carrinho-acoes button { text-decoration: underline; text-underline-offset: 3px; font-weight: 700; color: #333; cursor: pointer; }
+.item-carrinho-acoes button:not(:disabled):hover { color: #111; }
+.item-carrinho-acoes button:disabled { opacity: .5; cursor: not-allowed; }
+.modal-compra { position: fixed; inset: 0; margin: auto; width: min(420px, calc(100% - 32px)); max-width: none; border: 1px solid #d7d7d7; border-radius: 12px; padding: 28px; background: #fff; color: #111; text-align: center; }
+.modal-compra::backdrop { background: rgb(0 0 0 / .55); }
+.modal-compra-conteudo { display: grid; justify-items: center; gap: 14px; }
+.modal-compra-icone { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: #C6FF00; font-size: 32px; font-weight: 700; }
+.modal-compra h2 { font-size: 24px; line-height: 1.2; }
+.modal-compra-nota { color: #666; font-size: 13px; }
+.modal-compra form, .modal-compra button { width: 100%; }
+.modal-compra a { text-decoration: underline; }
+/* Nomes longos não devem alargar os cards de recomendações no mobile. */
+.recomendacoes .grade-produtos > li, .recomendacoes .cartao-produto { min-width: 0; }
+.recomendacoes .cartao-produto h3 { white-space: normal; overflow-wrap: anywhere; }

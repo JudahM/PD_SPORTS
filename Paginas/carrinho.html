@@ -64,7 +64,6 @@
 
     <p id="estado-api-carrinho" role="status"></p>
     <p id="mensagem-carrinho" role="status" aria-live="polite"></p>
-    <button id="atualizar-carrinho" type="button">Atualizar preços e estoque</button>
 
     <!-- PRODUTOS E RESUMO DO PEDIDO -->
     <div class="layout-carrinho">
@@ -145,6 +144,16 @@
         </li>
       </template>
     </section>
+    <dialog id="modal-compra" class="modal-compra" aria-labelledby="titulo-modal-compra">
+      <div class="modal-compra-conteudo">
+        <span class="modal-compra-icone" aria-hidden="true">✓</span>
+        <h2 id="titulo-modal-compra">Sua compra foi finalizada!</h2>
+        <p>Obrigado por comprar na PD SPORTS.</p>
+        <p class="modal-compra-nota">Compra demonstrativa, sem cobrança.</p>
+        <form method="dialog"><button class="botao botao-primario" type="submit" autofocus>Fechar</button></form>
+        <a href="catalogo.html">Continuar comprando</a>
+      </div>
+    </dialog>
   </main>
 
   <!-- RODAPÉ -->
