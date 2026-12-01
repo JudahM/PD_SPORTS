@@ -1,0 +1,40 @@
+.mensagem-admin,
+#mensagem-produtos {
+  margin: 12px 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.mensagem-erro {
+  color: #a51d1d;
+}
+
+.mensagem-admin:empty,
+#mensagem-produtos:empty,
+.product-card__image[hidden],
+.produtos-repetir[hidden] {
+  display: none;
+}
+
+.product-list {
+  display: grid;
+  gap: 16px;
+}
+
+.product-images .form-field {
+  margin-top: 12px;
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.produtos-repetir {
+  margin-bottom: 16px;
+  padding: 10px 16px;
+  border: 1px solid #111;
+  border-radius: 4px;
+  background: #c6ff00;
+  cursor: pointer;
+}

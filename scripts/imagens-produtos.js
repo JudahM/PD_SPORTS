@@ -29,5 +29,10 @@ function buscarImagemProduto(produto) {
     return "assets/Imagens/Banner/banner.jpg";
   }
 
-  return produto.imagem;
+  return normalizarCaminhoImagem(produto.imagem);
+}
+
+// Aceita caminhos antigos com Assets/ e mantém a grafia registrada no Git.
+function normalizarCaminhoImagem(caminho) {
+  return caminho.replace(/^assets\/Imagens\//i, "assets/Imagens/");
 }
