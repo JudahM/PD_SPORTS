@@ -9,6 +9,7 @@ const botaoSalvar = document.querySelector(".register-button");
 let produtosAdmin = [];
 let idEmEdicao = "";
 let ocupado = false;
+let listaAtualizada = false;
 
 function mostrarMensagem(elemento, texto, erro) {
   elemento.textContent = texto;
@@ -27,6 +28,11 @@ function bloquearAdmin(valor) {
     campos[i].disabled = valor;
   }
   formularioAdmin.setAttribute("aria-busy", String(valor));
+  botaoSalvar.disabled = valor || !listaAtualizada;
+  const acoes = listaAdmin.querySelectorAll(".editar-produto, .excluir-produto");
+  for (let i = 0; i < acoes.length; i++) {
+    acoes[i].disabled = valor || !listaAtualizada;
+  }
 }
 
 function adicionarOpcao(select, valor) {
@@ -114,7 +120,9 @@ async function carregarAdmin() {
     produtosAdmin = await listarProdutos();
     atualizarCategorias();
     mostrarListaAdmin();
+    listaAtualizada = true;
   } catch (erro) {
+    listaAtualizada = false;
     mostrarMensagem(mensagemLista, erro.message + " Use Atualizar lista para tentar novamente.", true);
   } finally {
     bloquearAdmin(false);
@@ -129,7 +137,7 @@ function limparFormularioAdmin() {
 }
 
 function preencherFormulario(produto) {
-  if (ocupado) return;
+  if (ocupado || !listaAtualizada) return;
   limparFormularioAdmin();
   idEmEdicao = produto.id;
   // Os registros de teste têm categorias e modalidades genéricas.
@@ -150,11 +158,16 @@ function preencherFormulario(produto) {
   botaoSalvar.textContent = "Salvar alterações";
   mostrarMensagem(mensagemFormulario, "Editando produto " + produto.id + ".", false);
   formularioAdmin.elements.nome.focus();
+  document.querySelector("#cadastro-produto").scrollIntoView({ block: "start" });
 }
 
 async function salvarProdutoAdmin(evento) {
   evento.preventDefault();
   if (ocupado) return;
+  if (!listaAtualizada) {
+    mostrarMensagem(mensagemFormulario, "Atualize a lista antes de salvar.", true);
+    return;
+  }
   if (!formularioAdmin.reportValidity()) return;
 
   const produto = {
@@ -164,7 +177,7 @@ async function salvarProdutoAdmin(evento) {
     estoque: Number(formularioAdmin.elements.estoque.value),
     categoria: formularioAdmin.elements.categoria.value,
     modalidade: formularioAdmin.elements.modalidade.value,
-    imagem: formularioAdmin.elements.imagem.value.trim(),
+    imagem: normalizarCaminhoImagem(formularioAdmin.elements.imagem.value.trim()),
     destaque: formularioAdmin.elements.destaque.value === "sim"
   };
   const aviso = validarProduto(produto);
@@ -188,7 +201,7 @@ async function salvarProdutoAdmin(evento) {
     }
     if (idEmEdicao) {
       for (let i = 0; i < produtosAdmin.length; i++) {
-        if (produtosAdmin[i].id === idEmEdicao) {
+        if (String(produtosAdmin[i].id) === String(idEmEdicao)) {
           produtosAdmin[i] = salvo;
         }
       }
@@ -201,6 +214,10 @@ async function salvarProdutoAdmin(evento) {
     mostrarMensagem(mensagemFormulario, "Produto salvo com sucesso na MockAPI.", false);
   } catch (erro) {
     // Mantém os campos preenchidos quando o salvamento falha.
+    if (erro.requerAtualizacao) {
+      listaAtualizada = false;
+      mostrarMensagem(mensagemLista, "Atualize a lista e confira se a alteração já ocorreu antes de repetir.", true);
+    }
     mostrarMensagem(mensagemFormulario, erro.message, true);
   } finally {
     bloquearAdmin(false);
@@ -208,23 +225,24 @@ async function salvarProdutoAdmin(evento) {
 }
 
 async function removerProdutoAdmin(produto) {
-  if (ocupado) return;
+  if (ocupado || !listaAtualizada) return;
   if (!window.confirm("Excluir " + produto.nome + "?")) return;
   bloquearAdmin(true);
   try {
     await excluirProduto(produto.id);
     for (let i = 0; i < produtosAdmin.length; i++) {
-      if (produtosAdmin[i].id === produto.id) {
+      if (String(produtosAdmin[i].id) === String(produto.id)) {
         produtosAdmin.splice(i, 1);
         break;
       }
     }
-    if (idEmEdicao === produto.id) limparFormularioAdmin();
+    if (String(idEmEdicao) === String(produto.id)) limparFormularioAdmin();
     atualizarCategorias();
     mostrarListaAdmin();
     mostrarMensagem(mensagemLista, "Produto excluído com sucesso.", false);
   } catch (erro) {
-    mostrarMensagem(mensagemLista, erro.message, true);
+    if (erro.requerAtualizacao) listaAtualizada = false;
+    mostrarMensagem(mensagemLista, erro.message + (erro.requerAtualizacao ? " Atualize a lista antes de repetir." : ""), true);
   } finally {
     bloquearAdmin(false);
   }
@@ -246,10 +264,13 @@ document.querySelector(".new-product-link").onclick = function (evento) {
 document.querySelector("#atualizar-lista").onclick = carregarAdmin;
 document.querySelector(".catalog-filters").onsubmit = function (evento) {
   evento.preventDefault();
-  mostrarListaAdmin();
+  filtrarListaAdmin();
 };
-buscaAdmin.oninput = mostrarListaAdmin;
-filtroCategoria.onchange = mostrarListaAdmin;
+function filtrarListaAdmin() {
+  if (!ocupado && listaAtualizada) mostrarListaAdmin();
+}
+buscaAdmin.oninput = filtrarListaAdmin;
+filtroCategoria.onchange = filtrarListaAdmin;
 
 const sugestoes = document.querySelector("#imagens-locais");
 for (const id in imagensProdutos) {
