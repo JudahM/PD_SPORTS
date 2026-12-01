@@ -50,24 +50,7 @@ function normalizarTexto(texto) {
         .trim();
 }
 
-function ajustarCaminhoImagem(caminhoImagem) {
-    if (!caminhoImagem) {
-        return `${caminhoRaiz}assets/Imagens/Banner/banner.jpg`;
-    }
 
-    if (
-        caminhoImagem.startsWith("http://") ||
-        caminhoImagem.startsWith("https://")
-    ) {
-        return caminhoImagem;
-    }
-
-    if (/^assets\//i.test(caminhoImagem)) {
-        return caminhoRaiz + caminhoImagem.replace(/^assets\//i, "assets/");
-    }
-
-    return caminhoImagem;
-}
 
 function selecionarModalidade(modalidade) {
     if (!filtroModalidade) return false;
@@ -102,16 +85,19 @@ function adicionarCard(produto) {
     const urlDetalhes =
         `${caminhoDetalhes}?id=${encodeURIComponent(produto.id)}`;
 
-    let caminhoImagem = buscarImagemProduto(produto);
-    caminhoImagem = ajustarCaminhoImagem(caminhoImagem);
+    const caminhoImagem = Carrinho.caminhoImagem(produto, caminhoRaiz);
 
     linkImagem.href = urlDetalhes;
     linkTitulo.href = urlDetalhes;
+    const linkDetalhes = card.querySelector(".btn-detalhes");
+    if (linkDetalhes) linkDetalhes.href = urlDetalhes;
 
     imagem.src = caminhoImagem;
     imagem.alt = produto.nome;
 
     imagem.onerror = function () {
+        this.onerror = null;
+        this.src = caminhoRaiz + "Assets/Imagens/Banner/banner.jpg";
         this.alt = "Imagem indisponível: " + produto.nome;
     };
 
@@ -124,6 +110,20 @@ function adicionarCard(produto) {
 
     card.querySelector("article").dataset.id = produto.id;
 
+    card.querySelectorAll(".btn-adicionar, .btn-carrinho").forEach((botao) => {
+        botao.disabled = produto.estoque <= 0;
+        botao.setAttribute("aria-label", `Adicionar ${produto.nome} ao carrinho`);
+        if (botao.classList.contains("btn-adicionar") && botao.disabled) botao.textContent = "Esgotado";
+        botao.addEventListener("click", () => {
+            const feedback = document.querySelector("#feedback-carrinho");
+            try {
+                Carrinho.adicionar(produto);
+                if (feedback) feedback.textContent = `${produto.nome} adicionado ao carrinho!`;
+            } catch (erro) {
+                if (feedback) feedback.textContent = erro.message || "Não foi possível adicionar o produto.";
+            }
+        });
+    });
     listaProdutos.appendChild(card);
 }
 

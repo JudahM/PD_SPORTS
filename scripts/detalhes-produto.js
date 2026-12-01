@@ -1,5 +1,3 @@
-const CHAVE_CARRINHO = "pd_sports_carrinho";
-
 const imgPrincipal = document.querySelector("#foto-principal-img");
 const breadcrumbModalidade = document.querySelector("#breadcrumb-modalidade");
 const breadcrumbProduto = document.querySelector("#breadcrumb-produto");
@@ -23,17 +21,7 @@ function obterIdDaUrl() {
 }
 
 function resolverImagemDetalhe(produto) {
-  let caminho = buscarImagemProduto(produto);
-  if (!caminho) {
-    return "../assets/Imagens/Banner/banner.jpg";
-  }
-  if (caminho.startsWith("http://") || caminho.startsWith("https://")) {
-    return caminho;
-  }
-  if (caminho.startsWith("assets/") || caminho.startsWith("Assets/")) {
-    return `../${caminho}`;
-  }
-  return caminho;
+  return Carrinho.caminhoImagem(produto, "../");
 }
 
 function formatarMoeda(valor) {
@@ -43,58 +31,13 @@ function formatarMoeda(valor) {
   });
 }
 
-function lerCarrinho() {
-  try {
-    const dados = localStorage.getItem(CHAVE_CARRINHO);
-    return dados ? JSON.parse(dados) : [];
-  } catch (erro) {
-    console.error("Erro ao ler carrinho do localStorage:", erro);
-    return [];
-  }
-}
-
-function salvarCarrinho(itens) {
-  localStorage.setItem(CHAVE_CARRINHO, JSON.stringify(itens));
-}
-
 function adicionarAoCarrinho(produto, redirecionar = false) {
-  const estoque = Number(produto.estoque ?? 0);
-  if (estoque <= 0) {
-    feedbackCarrinho.textContent = "Produto sem estoque disponível no momento.";
-    return;
-  }
-
-  const carrinho = lerCarrinho();
-  const indiceExistente = carrinho.findIndex(
-    (item) => String(item.id) === String(produto.id)
-  );
-
-  if (indiceExistente >= 0) {
-    const qtdAtual = Number(carrinho[indiceExistente].quantidade || 1);
-    if (qtdAtual >= estoque) {
-      feedbackCarrinho.textContent = `Limite de estoque atingido (${estoque} unidade(s)).`;
-      if (redirecionar) {
-        window.location.href = "carrinho.html";
-      }
-      return;
-    }
-    carrinho[indiceExistente].quantidade = qtdAtual + 1;
-  } else {
-    carrinho.push({
-      id: produto.id,
-      nome: produto.nome,
-      preco: Number(produto.preco),
-      imagem: resolverImagemDetalhe(produto),
-      estoque,
-      quantidade: 1
-    });
-  }
-
-  salvarCarrinho(carrinho);
-  feedbackCarrinho.textContent = `"${produto.nome}" adicionado ao carrinho!`;
-
-  if (redirecionar) {
-    window.location.href = "carrinho.html";
+  try {
+    Carrinho.adicionar(produto);
+    feedbackCarrinho.textContent = `"${produto.nome}" adicionado ao carrinho!`;
+    if (redirecionar) window.location.href = "carrinho.html";
+  } catch (erro) {
+    feedbackCarrinho.textContent = erro.message || "Não foi possível adicionar o produto.";
   }
 }
 
@@ -118,6 +61,10 @@ function renderizarDetalhes(produto) {
 
   imgPrincipal.src = resolverImagemDetalhe(produto);
   imgPrincipal.alt = nome;
+  imgPrincipal.onerror = () => {
+    imgPrincipal.onerror = null;
+    imgPrincipal.src = "../Assets/Imagens/Banner/banner.jpg";
+  };
 
   breadcrumbModalidade.textContent = modalidade;
   breadcrumbModalidade.href = `catalogo.html?categoria=${encodeURIComponent(modalidade)}`;

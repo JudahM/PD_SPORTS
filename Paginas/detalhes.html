@@ -14,6 +14,10 @@
   <!-- CSS -->
   <link rel="stylesheet" href="../Styles/global.css">
   <link rel="stylesheet" href="../Styles/detalhes.css">
+  <script src="../scripts/produtos-api.js" defer></script>
+  <script src="../scripts/imagens-produtos.js" defer></script>
+  <script src="../scripts/carrinho-local.js" defer></script>
+  <script src="../scripts/detalhes-produto.js" defer></script>
 </head>
 <body data-pagina="detalhes">
 
@@ -46,9 +50,9 @@
         <nav class="breadcrumb" aria-label="Caminho de navegação">
             <ol>
                 <li><a href="../Index.html">Home</a></li>
-                <li><a href="catalogo.html">Calçados</a></li>
-                <li><a href="catalogo.html?categoria=corrida">Corrida</a></li>
-                <li aria-current="page">Tênis Movimento</li>
+                <li><a href="catalogo.html">Produtos</a></li>
+                <li><a id="breadcrumb-modalidade" href="catalogo.html">Modalidade</a></li>
+                <li id="breadcrumb-produto" aria-current="page">Produto</li>
             </ol>
         </nav>
 
@@ -58,11 +62,10 @@
             <!-- Galeria do Produto -->
             <section class="galeria-produto" aria-label="Fotos do produto">
                 <figure class="foto-principal">
-                    <img src="../Assets/Imagens/Corrida/tenis-de-corrida-masculino.jpg" alt="Tênis de corrida Movimento">
-                    <figcaption class="contador-fotos">1 / 4</figcaption>
+                    <img id="foto-principal-img" alt="Imagem do produto">
+                    <figcaption class="contador-fotos">1 / 1</figcaption>
                 </figure>
-
-                <ul class="miniaturas">
+                <ul class="miniaturas" hidden>
                     <li>
                         <button type="button" class="ativa" aria-label="Foto 1" aria-current="true">
                             <img src="../Assets/Imagens/Corrida/tenis-de-corrida-masculino.jpg" alt="">
@@ -84,46 +87,54 @@
                         </button>
                     </li>
                 </ul>
+
+                
             </section>
 
             <div class="informacoes-produto">
                 <!-- Cabeçalho do Produto -->
                 <section class="cabecalho-produto">
-                    <p class="meta-produto">CORRIDA &bull; REF. 100245</p>
-                    <h1>Tênis de corrida Movimento unissex</h1>
+                    <p class="meta-produto" id="meta-produto"></p>
+                    <h1 id="titulo-produto">Carregando produto...</h1>
 
-                    <p class="resumo-estrelas">
+                    
+
+                    <p class="resumo-estrelas" hidden>
                         <span class="estrelas" aria-hidden="true">
                             ★★★★☆
                         </span>
                         <strong aria-label="Nota 4,6 de 5">4,6</strong>
                         <span>&bull; 128 avaliações</span>
                     </p>
-
-                    <p class="subtitulo-produto">Conforto e leveza para acompanhar seu ritmo.</p>
-
-                    <ul class="destaques-produto">
+                    <p class="subtitulo-produto" id="subtitulo-produto"></p>
+                    <ul class="destaques-produto" hidden>
                         <li>Amortecimento em EVA para treinos diários</li>
                         <li>Cabedal respirável e ajuste com cadarço</li>
                         <li>Solado de borracha com boa aderência</li>
                     </ul>
+
+                    
                 </section>
 
                 <!-- Caixa de Compra -->
                 <section class="caixa-compra" aria-label="Opções de compra">
                     <article class="card-preco">
                         <section class="valores">
-                            <del>De R$ 249,90</del>
+                            
+                            <del hidden>De R$ 249,90</del>
                             <div class="preco-promocional">
-                                <strong class="preco-atual">R$ 199,90</strong>
-                                <mark class="tag-desconto">20% OFF</mark>
+                                <strong class="preco-atual" id="preco-atual">—</strong>
+                                <mark class="tag-desconto" hidden>20% OFF</mark>
+                                
                             </div>
-                            <small>ou 2x de R$ 99,95 sem juros</small>
+                            <small id="estoque-produto" role="status">Consultando estoque...</small>
                         </section>
                     </article>
 
                     <!-- Seleção de Cor -->
-                    <fieldset class="seletor-cor">
+                    
+
+                    <fieldset class="seletor-cor" hidden>
                         <legend>Cor: <strong class="valor-cor"><span class="texto-cinza">Cinza</span><span class="texto-preto">Preto</span><span class="texto-branco">Branco</span></strong></legend>
                         <label class="opcao-cor cor-cinza">
                             <input type="radio" name="cor" value="cinza" aria-label="Cinza" checked>
@@ -138,9 +149,10 @@
                             <span aria-hidden="true"></span>
                         </label>
                     </fieldset>
-
                     <!-- Seleção de Tamanho -->
-                    <fieldset class="seletor-tamanho">
+                    
+
+                    <fieldset class="seletor-tamanho" hidden>
                         <legend>Tamanho: <strong class="valor-tamanho"><span class="texto-tamanho-36">36</span><span class="texto-tamanho-37">37</span><span class="texto-tamanho-38">38</span><span class="texto-tamanho-39">39</span><span class="texto-tamanho-40">40</span><span class="texto-tamanho-41">41</span><span class="texto-tamanho-42">42</span></strong></legend>
                         <ul class="grade-tamanhos">
                             <li>
@@ -188,9 +200,8 @@
                         </ul>
                         <a href="#" class="link-medidas">Tabela de medidas</a>
                     </fieldset>
-
                     <!-- Cálculo de Frete -->
-                    <section class="form-frete">
+                    <section class="form-frete" hidden>
                         <label for="cep">Calcule o frete e o prazo de entrega</label>
                         <div class="campo-cep">
                             <input type="text" id="cep" name="cep" inputmode="numeric" autocomplete="postal-code" placeholder="Digite seu CEP" maxlength="9">
@@ -201,11 +212,11 @@
 
                     <!-- Botões de Ação -->
                     <section class="acoes-compra">
-                        <button type="button" class="btn-primario">Comprar agora</button>
-                        <button type="button" class="btn-secundario">Adicionar ao carrinho</button>
+                        <button type="button" class="btn-primario" id="btn-comprar-agora" disabled>Comprar agora</button>
+                        <button type="button" class="btn-secundario" id="btn-adicionar-carrinho" disabled>Adicionar ao carrinho</button>
                     </section>
 
-                    <p class="info-entrega">Vendido e entregue por Loja Esporte.<br>Troca gratuita em até 30 dias.</p>
+                    <p id="feedback-carrinho" role="status" aria-live="polite"></p>
                 </section>
 
             </div>
@@ -214,13 +225,11 @@
         <!-- Sobre o Produto -->
         <section class="sobre-produto">
             <h2>Sobre o produto</h2>
-            <p>
-                Do primeiro quilômetro à rotina de treinos, o Movimento combina leveza, ventilação e amortecimento. Um tênis versátil para corridas leves, caminhadas e atividades do dia a dia.
-            </p>
+            <p id="descricao-produto"></p>
         </section>
 
         <!-- Avaliações de Clientes -->
-        <section class="avaliacoes-clientes">
+        <section class="avaliacoes-clientes" hidden>
             <h2>Avaliações de clientes</h2>
 
             <div class="resumo-avaliacoes">

@@ -14,6 +14,10 @@
   <!-- CSS -->
   <link rel="stylesheet" href="../Styles/global.css">
   <link rel="stylesheet" href="../Styles/carrinho.css">
+  <script src="../scripts/produtos-api.js" defer></script>
+  <script src="../scripts/imagens-produtos.js" defer></script>
+  <script src="../scripts/carrinho-local.js" defer></script>
+  <script src="../scripts/exibir-carrinho.js" defer></script>
 </head>
 <body data-pagina="carrinho">
 
@@ -53,161 +57,93 @@
     <header class="titulo-pagina">
       <h1>Meu Carrinho</h1>
       <div class="titulo-pagina-detalhes">
-        <p>3 itens selecionados</p>
+        <p id="itens-selecionados">0 itens selecionados</p>
         <a href="catalogo.html">Continuar comprando</a>
       </div>
     </header>
+
+    <p id="estado-api-carrinho" role="status"></p>
+    <p id="mensagem-carrinho" role="status" aria-live="polite"></p>
+    <button id="atualizar-carrinho" type="button">Atualizar preços e estoque</button>
 
     <!-- PRODUTOS E RESUMO DO PEDIDO -->
     <div class="layout-carrinho">
       <section class="itens-carrinho" aria-labelledby="titulo-itens-carrinho">
         <h2 id="titulo-itens-carrinho" class="oculto-visualmente">Produtos no carrinho</h2>
-
-        <article class="item-carrinho" aria-labelledby="item-1-titulo">
-          <header class="item-carrinho-cabecalho">
-            <input class="selecao-produto" id="selecionar-item-1" type="checkbox" checked aria-labelledby="item-1-titulo">
-            <h3 id="item-1-titulo">Camisa de Futebol</h3>
-          </header>
-
-          <div class="item-carrinho-detalhes">
-            <picture class="foto-produto foto-produto-camisa">
-              <img src="../Assets/Imagens/Futebol/camisa-de-futebol-masculina.jpg" alt="Camisa de futebol masculina" width="1254" height="1254">
-            </picture>
-            <div class="item-carrinho-descricao">
-              <p class="marca">Campo Sport</p>
-              <dl class="especificacoes-produto">
-                <div><dt>Tamanho:</dt><dd>M</dd></div>
-                <div><dt>Cor:</dt><dd>Branco</dd></div>
-              </dl>
-              <p>Em estoque</p>
+        <p id="carrinho-vazio">Seu carrinho está vazio. <a href="catalogo.html">Ver produtos</a></p>
+        <div id="lista-carrinho" class="lista-itens-carrinho"></div>
+        <section id="secao-salvos" hidden aria-labelledby="titulo-salvos">
+          <h2 id="titulo-salvos">Salvos para depois</h2>
+          <div id="lista-salvos" class="lista-itens-carrinho"></div>
+        </section>
+        <template id="modelo-item-carrinho">
+          <article class="item-carrinho">
+            <header class="item-carrinho-cabecalho">
+              <input class="selecao-produto" type="checkbox" data-acao="selecionar">
+              <h3><a href="detalhes.html"></a></h3>
+            </header>
+            <div class="item-carrinho-detalhes">
+              <picture class="foto-produto foto-produto-camisa"><img alt="" loading="lazy"></picture>
+              <div class="item-carrinho-descricao">
+                <p class="marca preco-unitario"></p>
+                <p class="estoque-item"></p>
+              </div>
             </div>
-          </div>
-
-          <div class="item-carrinho-compra">
-            <p class="preco">R$ 129,90</p>
-            <fieldset class="controle-quantidade">
-              <legend class="oculto-visualmente">Quantidade da camisa 1</legend>
-              <button type="button" aria-label="Diminuir quantidade da camisa 1">−</button>
-              <input type="number" min="1" value="1" aria-label="Quantidade da camisa 1">
-              <button type="button" aria-label="Aumentar quantidade da camisa 1">+</button>
-            </fieldset>
-          </div>
-
-          <ul class="item-carrinho-acoes">
-            <li><button type="button">Excluir</button></li>
-            <li><button type="button">Salvar para depois</button></li>
-          </ul>
-          <p class="item-carrinho-entrega">Entrega em até 5 dias úteis</p>
-        </article>
-
-        <article class="item-carrinho" aria-labelledby="item-2-titulo">
-          <header class="item-carrinho-cabecalho">
-            <input class="selecao-produto" id="selecionar-item-2" type="checkbox" checked aria-labelledby="item-2-titulo">
-            <h3 id="item-2-titulo">Camisa de Futebol</h3>
-          </header>
-
-          <div class="item-carrinho-detalhes">
-            <picture class="foto-produto foto-produto-camisa">
-              <img src="../Assets/Imagens/Futebol/camisa-de-futebol-masculina.jpg" alt="Camisa de futebol masculina" width="1254" height="1254">
-            </picture>
-            <div class="item-carrinho-descricao">
-              <p class="marca">Campo Sport</p>
-              <dl class="especificacoes-produto">
-                <div><dt>Tamanho:</dt><dd>M</dd></div>
-                <div><dt>Cor:</dt><dd>Branco</dd></div>
-              </dl>
-              <p>Em estoque</p>
+            <div class="item-carrinho-compra">
+              <p class="preco"></p>
+              <fieldset class="controle-quantidade">
+                <legend class="oculto-visualmente">Quantidade</legend>
+                <button type="button" data-acao="menos" aria-label="Diminuir quantidade">−</button>
+                <input type="number" data-acao="quantidade" min="1" step="1" value="1" aria-label="Quantidade">
+                <button type="button" data-acao="mais" aria-label="Aumentar quantidade">+</button>
+              </fieldset>
             </div>
-          </div>
-
-          <div class="item-carrinho-compra">
-            <p class="preco">R$ 129,90</p>
-            <fieldset class="controle-quantidade">
-              <legend class="oculto-visualmente">Quantidade da camisa 2</legend>
-              <button type="button" aria-label="Diminuir quantidade da camisa 2">−</button>
-              <input type="number" min="1" value="1" aria-label="Quantidade da camisa 2">
-              <button type="button" aria-label="Aumentar quantidade da camisa 2">+</button>
-            </fieldset>
-          </div>
-
-          <ul class="item-carrinho-acoes">
-            <li><button type="button">Excluir</button></li>
-            <li><button type="button">Salvar para depois</button></li>
-          </ul>
-          <p class="item-carrinho-entrega">Entrega em até 5 dias úteis</p>
-        </article>
+            <ul class="item-carrinho-acoes">
+              <li><button type="button" data-acao="remover">Excluir</button></li>
+              <li><button type="button" data-acao="guardar">Salvar para depois</button></li>
+            </ul>
+          </article>
+        </template>
       </section>
 
       <aside class="resumo-pedido" aria-labelledby="titulo-resumo">
         <h2 id="titulo-resumo">Resumo do Pedido</h2>
-        <p class="resumo-pedido-quantidade">3 produtos</p>
+        <p class="resumo-pedido-quantidade" id="quantidade-resumo">0 produtos</p>
 
         <dl class="resumo-pedido-precos">
-          <div><dt>Subtotal</dt><dd>R$ 589,70</dd></div>
-          <div><dt>Desconto</dt><dd>− R$ 30,00</dd></div>
-          <div><dt>Frete</dt><dd>R$ 19,90</dd></div>
+          <div><dt>Subtotal</dt><dd id="subtotal-carrinho">R$ 0,00</dd></div>
+          <div><dt>Desconto</dt><dd>—</dd></div>
+          <div><dt>Frete</dt><dd>A calcular</dd></div>
         </dl>
 
         <dl class="resumo-pedido-total">
           <dt>Total</dt>
-          <dd>R$ 579,60</dd>
+          <dd id="total-carrinho" aria-live="polite">R$ 0,00</dd>
         </dl>
 
-        <p class="resumo-pedido-parcelas">Em até 6x sem juros</p>
-        <button class="botao botao-primario resumo-pedido-finalizar" type="button">Finalizar Compra</button>
-        <p class="resumo-pedido-seguranca">Ambiente seguro</p>
+        <p class="resumo-pedido-parcelas">Total de produtos, sem frete</p>
+        <button class="botao botao-primario resumo-pedido-finalizar" id="finalizar-carrinho" type="button" disabled>Finalizar Compra</button>
+        <p class="resumo-pedido-seguranca">Checkout demonstrativo</p>
       </aside>
     </div>
 
     <!-- PRODUTOS RECOMENDADOS -->
-    <section class="recomendacoes" id="recomendados" aria-labelledby="titulo-recomendacoes">
+    <section class="recomendacoes" id="recomendados" hidden aria-labelledby="titulo-recomendacoes">
       <h2 id="titulo-recomendacoes">Você também pode gostar</h2>
-      <ul class="grade-produtos">
+      <ul class="grade-produtos" id="lista-recomendacoes"></ul>
+      <template id="modelo-recomendacao">
         <li>
-          <article class="cartao-produto" aria-labelledby="recomendado-1">
+          <article class="cartao-produto">
             <picture class="foto-produto foto-produto-shorts">
               <img src="../Assets/Imagens/Futebol/shorts-de-futebol-masculino.jpg" alt="Shorts de treino" width="1254" height="1254" loading="lazy">
             </picture>
-            <h3 id="recomendado-1">Shorts de Treino</h3>
+            <h3>Shorts de Treino</h3>
             <p class="marca">Ritmo</p>
             <p class="preco">R$ 79,90</p>
             <a class="botao botao-primario" href="detalhes.html">Ver produto</a>
           </article>
         </li>
-        <li>
-          <article class="cartao-produto" aria-labelledby="recomendado-2">
-            <picture class="foto-produto foto-produto-shorts">
-              <img src="../Assets/Imagens/Futebol/shorts-de-futebol-masculino.jpg" alt="Shorts de treino" width="1254" height="1254" loading="lazy">
-            </picture>
-            <h3 id="recomendado-2">Shorts de Treino</h3>
-            <p class="marca">Ritmo</p>
-            <p class="preco">R$ 79,90</p>
-            <a class="botao botao-primario" href="detalhes.html">Ver produto</a>
-          </article>
-        </li>
-        <li>
-          <article class="cartao-produto" aria-labelledby="recomendado-3">
-            <picture class="foto-produto foto-produto-shorts">
-              <img src="../Assets/Imagens/Futebol/shorts-de-futebol-masculino.jpg" alt="Shorts de treino" width="1254" height="1254" loading="lazy">
-            </picture>
-            <h3 id="recomendado-3">Shorts de Treino</h3>
-            <p class="marca">Ritmo</p>
-            <p class="preco">R$ 79,90</p>
-            <a class="botao botao-primario" href="detalhes.html">Ver produto</a>
-          </article>
-        </li>
-        <li>
-          <article class="cartao-produto" aria-labelledby="recomendado-4">
-            <picture class="foto-produto foto-produto-shorts">
-              <img src="../Assets/Imagens/Futebol/shorts-de-futebol-masculino.jpg" alt="Shorts de treino" width="1254" height="1254" loading="lazy">
-            </picture>
-            <h3 id="recomendado-4">Shorts de Treino</h3>
-            <p class="marca">Ritmo</p>
-            <p class="preco">R$ 79,90</p>
-            <a class="botao botao-primario" href="detalhes.html">Ver produto</a>
-          </article>
-        </li>
-      </ul>
+      </template>
     </section>
   </main>
 

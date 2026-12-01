@@ -10,6 +10,7 @@
 
     <script src="../scripts/produtos-api.js" defer></script>
     <script src="../scripts/imagens-produtos.js" defer></script>
+    <script src="../scripts/carrinho-local.js" defer></script>
     <script src="../scripts/exibir-produtos.js" defer></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700&display=swap" rel="stylesheet">
 </head>
@@ -64,147 +65,11 @@
     <!-- CATÁLOGO DE PRODUTOS -->
     <section class="secao-produtos" id="destaques" aria-labelledby="titulo-produtos">
       <h1 id="titulo-produtos">Produtos</h1>
-      <p class="aviso-catalogo" id="aviso-catalogo" role="status">
-        Prévia visual: produtos e preços demonstrativos enquanto a API carrega.
-      </p>
+      <p class="aviso-catalogo" id="mensagem-produtos" role="status"></p>
+      <button id="repetir-produtos" type="button" hidden>Tentar novamente</button>
+      <p id="feedback-carrinho" role="status" aria-live="polite"></p>
 
-      <!-- PRÉVIA VISUAL: substituída quando a API responde -->
-      <section class="grade-produtos" id="lista-produtos" aria-label="Produtos">
-        <article class="card-produto">
-          <figure>
-            <a href="detalhes.html">
-              <img src="../Assets/Imagens/Tenis/tenis-de-saibro-feminino.jpg" alt="Tênis de saibro feminino" loading="lazy">
-            </a>
-            <button type="button" class="btn-carrinho" aria-label="Adicionar ao carrinho">
-              <img src="../Assets/Icones/carrinho.svg" alt="">
-            </button>
-          </figure>
-          <h3><a href="detalhes.html">Tênis de saibro feminino</a></h3>
-          <strong class="preco">R$ 199,90</strong>
-          <button type="button" class="btn-adicionar">Adicionar</button>
-          <a href="detalhes.html" class="btn-detalhes">Ver Detalhes</a>
-        </article>
-
-        <article class="card-produto">
-          <figure>
-            <a href="detalhes.html">
-              <img src="../Assets/Imagens/Corrida/camiseta-de-compressao-masculina.jpg" alt="Camiseta esportiva" loading="lazy">
-            </a>
-            <button type="button" class="btn-carrinho" aria-label="Adicionar ao carrinho">
-              <img src="../Assets/Icones/carrinho.svg" alt="">
-            </button>
-          </figure>
-          <h3><a href="detalhes.html">Camiseta esportiva</a></h3>
-          <strong class="preco">R$ 59,90</strong>
-          <button type="button" class="btn-adicionar">Adicionar</button>
-          <a href="detalhes.html" class="btn-detalhes">Ver Detalhes</a>
-        </article>
-
-        <article class="card-produto">
-          <figure>
-            <a href="detalhes.html">
-              <img src="../Assets/Imagens/Corrida/shorts-de-corrida-feminino.jpg" alt="Short de treino" loading="lazy">
-            </a>
-            <button type="button" class="btn-carrinho" aria-label="Adicionar ao carrinho">
-              <img src="../Assets/Icones/carrinho.svg" alt="">
-            </button>
-          </figure>
-          <h3><a href="detalhes.html">Short de treino</a></h3>
-          <strong class="preco">R$ 79,90</strong>
-          <button type="button" class="btn-adicionar">Adicionar</button>
-          <a href="detalhes.html" class="btn-detalhes">Ver Detalhes</a>
-        </article>
-
-        <article class="card-produto">
-          <figure>
-            <a href="detalhes.html">
-              <img src="../Assets/Imagens/Futebol/bola-de-futebol-profissional.jpg" alt="Bola de futebol" loading="lazy">
-            </a>
-            <button type="button" class="btn-carrinho" aria-label="Adicionar ao carrinho">
-              <img src="../Assets/Icones/carrinho.svg" alt="">
-            </button>
-          </figure>
-          <h3><a href="detalhes.html">Bola de futebol</a></h3>
-          <strong class="preco">R$ 89,90</strong>
-          <button type="button" class="btn-adicionar">Adicionar</button>
-          <a href="detalhes.html" class="btn-detalhes">Ver Detalhes</a>
-        </article>
-
-        <article class="card-produto">
-          <figure>
-            <a href="detalhes.html">
-              <img src="../Assets/Imagens/Corrida/top-esportivo-feminino.jpg" alt="Top esportivo" loading="lazy">
-            </a>
-            <button type="button" class="btn-carrinho" aria-label="Adicionar ao carrinho">
-              <img src="../Assets/Icones/carrinho.svg" alt="">
-            </button>
-          </figure>
-          <h3><a href="detalhes.html">Top esportivo</a></h3>
-          <strong class="preco">R$ 69,90</strong>
-          <button type="button" class="btn-adicionar">Adicionar</button>
-          <a href="detalhes.html" class="btn-detalhes">Ver Detalhes</a>
-        </article>
-
-        <article class="card-produto">
-          <figure>
-            <a href="detalhes.html">
-              <img src="../Assets/Imagens/Pilates/legging-feminina-pilates.jpg" alt="Legging feminina" loading="lazy">
-            </a>
-            <button type="button" class="btn-carrinho" aria-label="Adicionar ao carrinho">
-              <img src="../Assets/Icones/carrinho.svg" alt="">
-            </button>
-          </figure>
-          <h3><a href="detalhes.html">Legging feminina</a></h3>
-          <strong class="preco">R$ 119,90</strong>
-          <button type="button" class="btn-adicionar">Adicionar</button>
-          <a href="detalhes.html" class="btn-detalhes">Ver Detalhes</a>
-        </article>
-
-        <article class="card-produto">
-          <figure>
-            <a href="detalhes.html">
-              <img src="../Assets/Imagens/Basquete/mochila-esportiva-basquete.jpg" alt="Mochila esportiva" loading="lazy">
-            </a>
-            <button type="button" class="btn-carrinho" aria-label="Adicionar ao carrinho">
-              <img src="../Assets/Icones/carrinho.svg" alt="">
-            </button>
-          </figure>
-          <h3><a href="detalhes.html">Mochila esportiva</a></h3>
-          <strong class="preco">R$ 129,90</strong>
-          <button type="button" class="btn-adicionar">Adicionar</button>
-          <a href="detalhes.html" class="btn-detalhes">Ver Detalhes</a>
-        </article>
-
-        <article class="card-produto">
-          <figure>
-            <a href="detalhes.html">
-              <img src="../Assets/Imagens/Ciclismo/garrafa-de-ciclismo.jpg" alt="Garrafa 750 ml" loading="lazy">
-            </a>
-            <button type="button" class="btn-carrinho" aria-label="Adicionar ao carrinho">
-              <img src="../Assets/Icones/carrinho.svg" alt="">
-            </button>
-          </figure>
-          <h3><a href="detalhes.html">Garrafa 750 ml</a></h3>
-          <strong class="preco">R$ 39,90</strong>
-          <button type="button" class="btn-adicionar">Adicionar</button>
-          <a href="detalhes.html" class="btn-detalhes">Ver Detalhes</a>
-        </article>
-
-        <article class="card-produto">
-          <figure>
-            <a href="detalhes.html">
-              <img src="../Assets/Imagens/Corrida/tenis-de-corrida-masculino.jpg" alt="Tênis de corrida masculino" loading="lazy">
-            </a>
-            <button type="button" class="btn-carrinho" aria-label="Adicionar ao carrinho">
-              <img src="../Assets/Icones/carrinho.svg" alt="">
-            </button>
-          </figure>
-          <h3><a href="detalhes.html">Tênis de corrida masculino</a></h3>
-          <strong class="preco">R$ 199,90</strong>
-          <button type="button" class="btn-adicionar">Adicionar</button>
-          <a href="detalhes.html" class="btn-detalhes">Ver Detalhes</a>
-        </article>
-      </section>
+      <section class="grade-produtos" id="lista-produtos" aria-label="Produtos"></section>
 
       <!-- MODELO PARA O JAVASCRIPT: apenas um produto -->
       <template id="modelo-produto">
