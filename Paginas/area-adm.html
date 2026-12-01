@@ -45,76 +45,9 @@
   </header>
 
   <main id="conteudo" class="admin-main">
-    <section class="product-management" aria-labelledby="management-title">
-      <header class="section-heading">
-        <h1 id="management-title">Gerenciar Produtos</h1>
-        <p>Organize seu catálogo em um só lugar.</p>
-      </header>
-
-      <form class="catalog-filters" role="search">
-        <span class="catalog-search">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m16 16 5 5"></path></svg>
-          <label class="visually-hidden" for="product-search">Buscar produto ou ID</label>
-          <input id="product-search" name="busca" type="search" placeholder="Buscar produto ou ID">
-        </span>
-        <label class="visually-hidden" for="category-filter">Filtrar por categoria</label>
-        <select class="category-filter" id="category-filter" name="categoria">
-          <option value="">Categoria</option>
-        </select>
-      </form>
-
-      <a class="button button--primary new-product-link" href="#cadastro-produto">
-        Novo Produto
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
-      </a>
-
-      <button class="button button--outline produtos-repetir" id="atualizar-lista" type="button">
-        Atualizar lista
-      </button>
-
-      <dl class="catalog-statistics" aria-label="Resumo do catálogo">
-        <section class="statistic-card" aria-label="Total de produtos">
-          <dt>Total de Produtos</dt>
-          <dd id="total-produtos">0</dd>
-        </section>
-        <section class="statistic-card" aria-label="Estoque baixo">
-          <dt>Estoque Baixo</dt>
-          <dd id="estoque-baixo">0</dd>
-        </section>
-      </dl>
-
-      <header class="catalog-results">
-        <h2 id="quantidade-produtos">0 produtos</h2>
-        <p>Mais recentes</p>
-      </header>
-
-      <p id="mensagem-lista" class="mensagem-admin" role="status" aria-live="polite"></p>
-
-      <ul class="product-list" aria-busy="true"></ul>
-
-      <template id="modelo-admin">
-        <li>
-          <article class="product-card">
-            <img class="product-card__image" src="" alt="" width="680" height="310">
-            <section class="product-card__content" aria-label="Detalhes do produto">
-              <h3></h3>
-              <section class="product-card__details" aria-label="Preço e estoque">
-                <p class="product-card__price"></p>
-                <p class="product-card__stock"></p>
-              </section>
-              <section class="product-card__actions" aria-label="Ações do produto">
-                <button class="button button--outline editar-produto" type="button">Editar</button>
-                <button class="button button--outline excluir-produto" type="button">Excluir</button>
-              </section>
-            </section>
-          </article>
-        </li>
-      </template>
-    </section>
-
     <section class="product-registration" id="cadastro-produto" aria-labelledby="registration-title">
       <header class="registration-heading">
-        <h2 id="registration-title">Cadastrar Produto</h2>
+        <h1 id="registration-title">Cadastrar Produto</h1>
         <p>Adicione um novo item ao seu catálogo.</p>
         <small>* Campos obrigatórios</small>
       </header>
@@ -349,6 +282,70 @@
         <button class="button button--primary register-button" type="submit" disabled>Cadastrar Produto</button>
       </form>
     </section>
+
+    <section class="product-management" aria-labelledby="management-title">
+      <header class="section-heading">
+        <h2 id="management-title">Gerenciar Produtos</h2>
+        <p>Organize seu catálogo em um só lugar.</p>
+      </header>
+
+      <form class="catalog-filters" role="search">
+        <span class="catalog-search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m16 16 5 5"></path></svg>
+          <label class="visually-hidden" for="product-search">Buscar produto ou ID</label>
+          <input id="product-search" name="busca" type="search" placeholder="Buscar produto ou ID">
+        </span>
+        <label class="visually-hidden" for="category-filter">Filtrar por categoria</label>
+        <select class="category-filter" id="category-filter" name="categoria">
+          <option value="">Categoria</option>
+        </select>
+      </form>
+
+      <a class="button button--primary new-product-link" href="#cadastro-produto">
+        Novo Produto
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+      </a>
+
+      <dl class="catalog-statistics" aria-label="Resumo do catálogo">
+        <section class="statistic-card" aria-label="Total de produtos">
+          <dt>Total de Produtos</dt>
+          <dd id="total-produtos">0</dd>
+        </section>
+        <section class="statistic-card" aria-label="Estoque baixo">
+          <dt>Estoque Baixo</dt>
+          <dd id="estoque-baixo">0</dd>
+        </section>
+      </dl>
+
+      <header class="catalog-results">
+        <h2 id="quantidade-produtos">0 produtos</h2>
+        <p>Mais recentes</p>
+      </header>
+
+      <p id="mensagem-lista" class="mensagem-admin" role="status" aria-live="polite"></p>
+
+      <ul class="product-list" aria-busy="true"></ul>
+
+      <template id="modelo-admin">
+        <li>
+          <article class="product-card">
+            <img class="product-card__image" src="" alt="" width="680" height="310">
+            <section class="product-card__content" aria-label="Detalhes do produto">
+              <h3></h3>
+              <section class="product-card__details" aria-label="Preço e estoque">
+                <p class="product-card__price"></p>
+                <p class="product-card__stock"></p>
+              </section>
+              <section class="product-card__actions" aria-label="Ações do produto">
+                <button class="button button--outline editar-produto" type="button">Editar</button>
+                <button class="button button--outline excluir-produto" type="button">Excluir</button>
+              </section>
+            </section>
+          </article>
+        </li>
+      </template>
+    </section>
+
   </main>
 
   <footer class="rodape">

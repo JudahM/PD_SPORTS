@@ -13,7 +13,8 @@ const pagina = document.body.dataset.pagina;
 
 const inputBusca = document.querySelector(".barra-busca input[type='search']");
 const formBusca = document.querySelector(".barra-busca");
-const filtroModalidade = document.querySelector("#filtro-modalidade");
+const filtroCategoria = document.querySelector("#filtro-categoria");
+let modalidadeAtiva = "";
 const ordenarPreco = document.querySelector("#ordenar-preco");
 const btnLimparFiltros = document.querySelector("#limpar-filtros");
 const contadorResultados = document.querySelector("#contador-resultados");
@@ -26,7 +27,6 @@ const linksCategorias = document.querySelectorAll(".categorias-pilulas a");
 
 let carregandoProdutos = false;
 let produtosCarregados = false;
-let produtosJaConsultados = false;
 let todosProdutos = [];
 
 let caminhoRaiz = "";
@@ -54,22 +54,10 @@ function normalizarTexto(texto) {
 
 
 function selecionarModalidade(modalidade) {
-    if (!filtroModalidade) return false;
-
-    const modalidadeNormalizada = normalizarTexto(modalidade);
-
-    const opcao = Array.from(filtroModalidade.options).find(
-        (opt) => normalizarTexto(opt.value) === modalidadeNormalizada
-    );
-
-    if (opcao) {
-        filtroModalidade.value = opcao.value;
-        return true;
-    }
-
-    return false;
+    modalidadeAtiva = normalizarTexto(modalidade);
+    marcarCategoriaAtiva(modalidadeAtiva);
+    return Boolean(modalidadeAtiva);
 }
-
 
 /* =========================================
    RENDERIZAÇÃO DOS PRODUTOS
@@ -184,9 +172,8 @@ function aplicarFiltrosEOrdenacao() {
         inputBusca ? inputBusca.value : ""
     );
 
-    const modalidadeSelecionada = normalizarTexto(
-        filtroModalidade ? filtroModalidade.value : ""
-    );
+    const modalidadeSelecionada = modalidadeAtiva;
+    const categoriaSelecionada = normalizarTexto(filtroCategoria?.value);
 
     const criterioOrdenacao = ordenarPreco
         ? ordenarPreco.value
@@ -201,7 +188,9 @@ function aplicarFiltrosEOrdenacao() {
             !modalidadeSelecionada ||
             normalizarTexto(produto.modalidade) === modalidadeSelecionada;
 
-        return correspondeNome && correspondeModalidade;
+        const correspondeCategoria = !categoriaSelecionada ||
+            normalizarTexto(produto.categoria) === categoriaSelecionada;
+        return correspondeNome && correspondeModalidade && correspondeCategoria;
     });
 
     // Ordenação por preço
@@ -221,15 +210,10 @@ function aplicarFiltrosEOrdenacao() {
     marcarCategoriaAtiva(modalidadeSelecionada);
 
     if (tituloProdutos) {
-        if (modalidadeSelecionada && filtroModalidade) {
-            const opcaoSelecionada = filtroModalidade.selectedOptions[0];
-
-            tituloProdutos.textContent = opcaoSelecionada
-                ? `Produtos — ${opcaoSelecionada.textContent}`
-                : "Catálogo de Produtos";
-        } else {
-            tituloProdutos.textContent = "Catálogo de Produtos";
-        }
+        const linkAtivo = [...linksCategorias].find(link => link.classList.contains("ativo"));
+        tituloProdutos.textContent = modalidadeSelecionada
+            ? `Produtos — ${linkAtivo?.textContent.trim() || modalidadeSelecionada}`
+            : "Catálogo de Produtos";
     }
 
     // Limpeza da listagem anterior
@@ -315,7 +299,7 @@ function configurarEventosBusca() {
     }
 
     if (pagina === "catalogo") {
-        filtroModalidade?.addEventListener(
+        filtroCategoria?.addEventListener(
             "change",
             aplicarFiltrosEOrdenacao
         );
@@ -327,7 +311,12 @@ function configurarEventosBusca() {
 
         btnLimparFiltros?.addEventListener("click", () => {
             if (inputBusca) inputBusca.value = "";
-            if (filtroModalidade) filtroModalidade.value = "";
+            if (filtroCategoria) filtroCategoria.value = "";
+            modalidadeAtiva = "";
+            const url = new URL(window.location.href);
+            url.searchParams.delete("categoria");
+            url.searchParams.delete("busca");
+            window.history.replaceState(null, "", url);
             if (ordenarPreco) ordenarPreco.value = "padrao";
 
             aplicarFiltrosEOrdenacao();
@@ -341,6 +330,9 @@ function configurarEventosBusca() {
                 if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
                 if (categoria && selecionarModalidade(categoria)) {
                     event.preventDefault();
+                    const destino = new URL(window.location.href);
+                    destino.searchParams.set("categoria", categoria);
+                    window.history.replaceState(null, "", destino);
                     aplicarFiltrosEOrdenacao();
                 }
             });
@@ -401,19 +393,16 @@ async function carregarProdutos() {
         // CATÁLOGO
 
         if (pagina === "catalogo") {
-            if (filtroModalidade) {
-                const valores = new Set(Array.from(filtroModalidade.options, o => normalizarTexto(o.value)));
+            if (filtroCategoria) {
+                const valores = new Set(Array.from(filtroCategoria.options, o => normalizarTexto(o.value)));
                 for (const produto of todosProdutos) {
-                    const modalidade = normalizarTexto(produto.modalidade);
-                    if (modalidade && !valores.has(modalidade)) {
-                        filtroModalidade.add(new Option(produto.modalidade, produto.modalidade));
-                        valores.add(modalidade);
+                    const categoria = normalizarTexto(produto.categoria);
+                    if (categoria && !valores.has(categoria)) {
+                        filtroCategoria.add(new Option(produto.categoria, produto.categoria));
+                        valores.add(categoria);
                     }
                 }
-                const categoriaUrl = new URLSearchParams(window.location.search).get("categoria");
-                if (!filtroModalidade.value && categoriaUrl && !produtosJaConsultados) selecionarModalidade(categoriaUrl);
             }
-            produtosJaConsultados = true;
             produtosCarregados = true;
         }
 

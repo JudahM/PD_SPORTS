@@ -813,3 +813,7 @@ button:disabled { opacity: .55; cursor: not-allowed; }
     font-size: 14px;
     overflow-wrap: anywhere;
 }
+
+/* Destaque somente no botão de carrinho do card. */
+.card-produto .btn-carrinho { transition: background-color .18s ease; }
+.card-produto .btn-carrinho:not(:disabled):is(:hover, :focus-visible) { background-color: #C6FF00; filter: none; }

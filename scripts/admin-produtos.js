@@ -125,9 +125,25 @@ async function carregarAdmin() {
     listaAtualizada = true;
   } catch (erro) {
     listaAtualizada = false;
-    mostrarMensagem(mensagemLista, erro.message + " Use Atualizar lista para tentar novamente.", true);
+    mostrarMensagem(mensagemLista, erro.message + " Recarregue a página para tentar novamente.", true);
   } finally {
     bloquearAdmin(false);
+  }
+}
+
+// Após erro de gravação, consulta os dois recursos sem repetir a operação.
+async function reconciliarAdmin() {
+  try {
+    produtosAdmin = await listarProdutos();
+    atualizarCategorias();
+    mostrarListaAdmin();
+    // Não libere nova gravação após resultado incerto até o usuário conferir e recarregar.
+    listaAtualizada = false;
+    if (idEmEdicao && !produtosAdmin.some(p => p.id === idEmEdicao)) limparFormularioAdmin();
+    mostrarMensagem(mensagemLista, "Lista conferida. Verifique se a alteração já ocorreu e recarregue a página antes de repetir.", true);
+  } catch (erro) {
+    listaAtualizada = false;
+    mostrarMensagem(mensagemLista, "Não foi possível conferir a alteração. Recarregue a página antes de tentar novamente.", true);
   }
 }
 
@@ -168,7 +184,7 @@ async function salvarProdutoAdmin(evento) {
   evento.preventDefault();
   if (ocupado) return;
   if (!listaAtualizada) {
-    mostrarMensagem(mensagemFormulario, "Atualize a lista antes de salvar.", true);
+    mostrarMensagem(mensagemFormulario, "Recarregue a página antes de salvar.", true);
     return;
   }
   if (!formularioAdmin.reportValidity()) return;
@@ -229,9 +245,11 @@ async function salvarProdutoAdmin(evento) {
   } catch (erro) {
     if (erro.requerAtualizacao) {
       listaAtualizada = false;
-      mostrarMensagem(mensagemLista, "Atualize a lista e confira se a alteração já ocorreu antes de repetir.", true);
+      await reconciliarAdmin();
     }
-    mostrarMensagem(mensagemFormulario, erro.message, true);
+    mostrarMensagem(mensagemFormulario, erro.requerAtualizacao
+      ? "Não foi possível confirmar a gravação. Confira a lista abaixo e recarregue a página antes de repetir."
+      : erro.message, true);
   } finally {
     bloquearAdmin(false);
   }
@@ -254,8 +272,10 @@ async function removerProdutoAdmin(produto) {
     mostrarListaAdmin();
     mostrarMensagem(mensagemLista, "Produto excluído com sucesso.", false);
   } catch (erro) {
-    if (erro.requerAtualizacao) listaAtualizada = false;
-    mostrarMensagem(mensagemLista, erro.message + (erro.requerAtualizacao ? " Atualize a lista antes de repetir." : ""), true);
+    if (erro.requerAtualizacao) {
+      listaAtualizada = false;
+      await reconciliarAdmin();
+    } else mostrarMensagem(mensagemLista, erro.message, true);
   } finally {
     bloquearAdmin(false);
   }
@@ -274,7 +294,6 @@ document.querySelector(".new-product-link").onclick = function (evento) {
   limparFormularioAdmin();
   mostrarMensagem(mensagemFormulario, "", false);
 };
-document.querySelector("#atualizar-lista").onclick = carregarAdmin;
 document.querySelector(".catalog-filters").onsubmit = function (evento) {
   evento.preventDefault();
   filtrarListaAdmin();

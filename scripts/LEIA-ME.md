@@ -1,55 +1,34 @@
-# Produtos — versão básica
+# PD SPORTS — integração dos dois recursos de produtos
 
-Abra `Index.html` pelo Live Server. É necessário acesso à internet para consultar a MockAPI.
+Abra `Index.html` pelo Live Server, na raiz do projeto. As pastas seguem o Git: `assets/Imagens`, `assets/icones`, `styles`. Não mantenha duplicatas em maiúsculas.
 
-## Ordem de leitura
+## MockAPI
 
-1. `produtos-api.js`: cinco funções com `fetch`. `async/await` espera a resposta; `resposta.json()` transforma o JSON em dados do JavaScript.
-2. `imagens-produtos.js`: liga os IDs de 1 a 20 às imagens locais. Só substitui os valores fictícios como `imagem 1`; uma imagem real cadastrada na API continua sendo usada.
-3. `exibir-produtos.js`: consulta a API, copia o `<template>` do HTML e preenche nome, preço e imagem. Os scripts usam `defer` para executar nessa ordem depois da leitura do HTML.
+- `Produtos`: https://6afc437f892984c4494b42d8.mockapi.io/Pd-Sports/Produtos
+- `Produtos-02`: https://6afc437f892984c4494b42d8.mockapi.io/Pd-Sports/Produtos-02
 
-A Home mostra até 20 destaques. Como o JSON anexado tem todos os destaques como `false`, ela mostra até 20 produtos comuns com o título “Produtos”. O Catálogo mostra até 20 produtos. Os dados são da API; não há cópia local do catálogo ou localStorage.
+`listarProdutos()` consulta os dois recursos em paralelo e reúne os resultados. Se um recurso falhar, a consulta inteira falha: evita interpretar registros ausentes de uma base indisponível como excluídos. Se houver 100 + 35 registros, o catálogo sem filtros deve exibir 135. A Home mantém o limite de 20 destaques (ou produtos comuns se não houver destaque).
 
-Nesta etapa usamos apenas o recurso `Produtos`, do endereço indicado no PDF. Não há tratamento de erros, filtros de modalidade, integração do formulário administrativo, carrinho ou detalhes dinâmicos. Os botões e links desses recursos continuam como no protótipo. Os nomes genéricos (`nome 1`, `modalidade 1` etc.) são mantidos, pois vêm do cadastro de teste.
+Os IDs do primeiro recurso continuam iguais. Os do segundo têm o prefixo `Produtos-02:` exclusivamente no front-end, para evitar colisões nos detalhes, carrinho, edição e exclusão. Ex.: `buscarProduto("1")` consulta o primeiro recurso; `buscarProduto("Produtos-02:1")` consulta o segundo. Os IDs originais na API não são modificados. Novos produtos são cadastrados no primeiro recurso com espaço disponível, até 100 por recurso, consultando a ocupação antes de enviar POST. Nenhum POST é repetido automaticamente.
 
-## Usar o CRUD
+## Catálogo e carrinho
 
-As funções ficam disponíveis no console do navegador ao abrir a Home ou o Catálogo:
+Os links de esportes do header continuam usando `?categoria=...` por compatibilidade com a navegação anterior (esse parâmetro seleciona a modalidade). O select Categoria filtra o campo `categoria` do produto, e pode ser combinado com modalidade, pesquisa por nome e preço. Limpar filtros restaura o catálogo completo.
 
-```js
-await listarProdutos();
-await buscarProduto("1");
-```
+O carrinho utiliza `pd_sports_carrinho` no localStorage e sincroniza preços e estoques automaticamente ao abrir a página. Finalizar Compra remove os itens selecionados e disponíveis, atualiza os totais e abre um modal. Itens não selecionados e salvos para depois são preservados. É uma simulação sem cobrança, frete, pedido real ou baixa de estoque na API.
 
-Exemplo de criação conforme os campos do PDF (executar isto cria um registro real na API):
+## Área ADM
 
-```js
-const novoProduto = {
-  createdAt: new Date().toISOString(),
-  nome: "Bola de Futebol",
-  descricao: "Bola para treinos de futebol de campo.",
-  preco: 89.90,
-  modalidade: "Futebol",
-  categoria: "Bolas",
-  imagem: "assets/Imagens/Futebol/bola-de-futebol-profissional.jpg",
-  estoque: 25,
-  destaque: true
-};
+O formulário vem primeiro, seguido dos filtros, indicadores e grade de produtos (2 colunas no mobile, 3 no tablet e 4 no desktop). Editar leva ao formulário; Excluir pede confirmação. O formulário aceita caminho de imagem existente ou URL pública, com prévia e rascunho local. Não realiza upload. Não existe botão Atualizar lista: a consulta inicial e as alterações confirmadas atualizam a interface. Em falhas de gravação incertas, o painel tenta conferir a lista automaticamente e exige recarregar a página antes de repetir, para reduzir o risco de duplicidade.
 
-const criado = await criarProduto(novoProduto);
-await editarProduto(criado.id, { preco: 99.90 });
-await excluirProduto(criado.id);
-```
+## Teste manual
 
-Não envie `id` ao criar: a MockAPI gera esse campo. `preco` e `estoque` são números; `destaque` é um booleano. Para atualizar os cards após uma alteração, recarregue a página ou execute `await carregarProdutos()`.
+1. Abra o catálogo e confira os 135 produtos, se os dois recursos estiverem preenchidos.
+2. Selecione um esporte no header e uma categoria no filtro; ordene por preço e limpe os filtros.
+3. Adicione produtos das duas bases, abra detalhes, altere quantidades, remova e finalize a compra demonstrativa. Recarregue o carrinho.
+4. Na ADM, cadastre, edite e exclua apenas um produto de teste. Confira o recurso correto.
+5. Teste a interface mobile e desktop.
 
-Nenhuma operação de criação, edição ou exclusão é executada automaticamente ao abrir as páginas. A carga dos 135 produtos e o segundo recurso ficaram para outra etapa.
+Testes automatizados sem acesso à API real: `node --test tests/recursos-carrinho.test.cjs`.
 
-
-## Integração final (Develop, após PR #21)
-
-Abra `Index.html` pelo Live Server na raiz. O MockAPI continua sendo a única fonte de produtos; o carrinho usa `pd_sports_carrinho`. As pastas seguem os nomes registrados no Git: `assets/Imagens`, `assets/icones`, `styles`. Não mantenha duplicatas em maiúsculas.
-
-O catálogo possui filtros de modalidade e preço, pesquisa e contador. A área ADM aceita uma URL ou caminho de imagem, com prévia e rascunho local, mas não realiza upload. O botão Atualizar lista permite recuperar falhas. A Home e o catálogo animam os cards ao rolar, respeitando movimento reduzido.
-
-Teste manual: Home → catálogo → detalhes → adicionar → carrinho → alterar quantidade/remover/recarregar. Na ADM, crie, edite e exclua apenas um produto de teste. Não há baixa de estoque, frete, pagamento ou autenticação. Não exponha dados reais: o CRUD está aberto.
+A área administrativa continua aberta, sem autenticação. Use dados fictícios. Não publique como loja real com pagamentos.

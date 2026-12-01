@@ -1,5 +1,20 @@
 const URL_PRODUTOS = "https://6afc437f892984c4494b42d8.mockapi.io/Pd-Sports/Produtos";
 
+const URL_PRODUTOS_02 = URL_PRODUTOS + "-02";
+const LIMITE_RECURSO_PRODUTOS = 100;
+
+// IDs do MockAPI são locais a cada recurso. Mantém os IDs antigos do primeiro.
+function referenciaProduto(id) {
+  const chave = String(id);
+  const segundo = chave.startsWith("Produtos-02:");
+  const idApi = segundo ? chave.slice("Produtos-02:".length) : chave;
+  if (!idApi || idApi.includes(":")) throw erroApi("Identificador de produto inválido.");
+  return { url: segundo ? URL_PRODUTOS_02 : URL_PRODUTOS, idApi };
+}
+function identificarProduto(produto, url) {
+  return { ...produto, id: url === URL_PRODUTOS_02 ? `Produtos-02:${produto.id}` : String(produto.id) };
+}
+
 function erroApi(mensagem, requerAtualizacao = false) {
   const erro = new Error(mensagem);
   erro.requerAtualizacao = requerAtualizacao;
@@ -59,39 +74,49 @@ function conferirProdutoApi(produto, idEsperado, alteracao = false) {
   return produto;
 }
 
+async function listarRecursoProdutos(url) {
+  const produtos = await fazerRequisicao(url);
+  if (!Array.isArray(produtos)) throw erroApi("A API não retornou uma lista de produtos.");
+  return produtos.map(produto => identificarProduto(conferirProdutoApi(produto), url));
+}
+
 async function listarProdutos() {
-  const produtos = await fazerRequisicao(URL_PRODUTOS);
-  if (!Array.isArray(produtos)) {
-    throw erroApi("A API não retornou uma lista de produtos.");
-  }
-  return produtos.map(function (produto) { return conferirProdutoApi(produto); });
+  // Não retorna catálogo parcial: uma falha não pode marcar itens válidos como excluídos.
+  const [primeiro, segundo] = await Promise.all([
+    listarRecursoProdutos(URL_PRODUTOS), listarRecursoProdutos(URL_PRODUTOS_02)
+  ]);
+  return [...primeiro, ...segundo];
 }
 
 async function buscarProduto(id) {
-  const produto = await fazerRequisicao(URL_PRODUTOS + "/" + encodeURIComponent(id));
-  return conferirProdutoApi(produto, id);
+  const { url, idApi } = referenciaProduto(id);
+  const produto = await fazerRequisicao(url + "/" + encodeURIComponent(idApi));
+  return identificarProduto(conferirProdutoApi(produto, idApi), url);
 }
 
 async function criarProduto(produto) {
-  const criado = await fazerRequisicao(URL_PRODUTOS, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(produto)
+  // Consulta a ocupação real antes de criar. Não repete POST em caso de falha.
+  const [primeiro, segundo] = await Promise.all([
+    listarRecursoProdutos(URL_PRODUTOS), listarRecursoProdutos(URL_PRODUTOS_02)
+  ]);
+  const url = primeiro.length < LIMITE_RECURSO_PRODUTOS ? URL_PRODUTOS
+    : segundo.length < LIMITE_RECURSO_PRODUTOS ? URL_PRODUTOS_02 : null;
+  if (!url) throw erroApi("Os dois recursos de produtos atingiram o limite de 100 registros.");
+  const criado = await fazerRequisicao(url, {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(produto)
   });
-  return conferirProdutoApi(criado, undefined, true);
+  return identificarProduto(conferirProdutoApi(criado, undefined, true), url);
 }
 
 async function editarProduto(id, produto) {
-  const editado = await fazerRequisicao(URL_PRODUTOS + "/" + encodeURIComponent(id), {
-    method: "PUT",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(produto)
+  const { url, idApi } = referenciaProduto(id);
+  const editado = await fazerRequisicao(url + "/" + encodeURIComponent(idApi), {
+    method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(produto)
   });
-  return conferirProdutoApi(editado, id, true);
+  return identificarProduto(conferirProdutoApi(editado, idApi, true), url);
 }
 
 async function excluirProduto(id) {
-  await fazerRequisicao(URL_PRODUTOS + "/" + encodeURIComponent(id), {
-    method: "DELETE"
-  }, false);
+  const { url, idApi } = referenciaProduto(id);
+  await fazerRequisicao(url + "/" + encodeURIComponent(idApi), { method: "DELETE" }, false);
 }

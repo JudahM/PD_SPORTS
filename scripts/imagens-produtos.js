@@ -22,7 +22,7 @@ const imagensProdutos = {
 };
 
 function buscarImagemProduto(produto) {
-  if (produto.imagem === "imagem " + produto.id) {
+  if (!String(produto.id).startsWith("Produtos-02:") && produto.imagem === "imagem " + produto.id) {
     if (imagensProdutos[produto.id]) {
       return imagensProdutos[produto.id];
     }

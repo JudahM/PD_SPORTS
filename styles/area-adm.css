@@ -61,11 +61,6 @@ img {
   max-width: 100%;
 }
 
-:focus-visible {
-  outline: 2px solid #457000;
-  outline-offset: 4px;
-}
-
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -168,7 +163,7 @@ img {
   padding-inline: 20px;
 }
 
-.section-heading h1 {
+.section-heading h2 {
   font-size: 24px;
   font-weight: 600;
   line-height: 31px;
@@ -399,7 +394,7 @@ select {
   scroll-margin-top: 20px;
 }
 
-.registration-heading h2 {
+.registration-heading h1 {
   font-size: 18px;
   font-weight: 600;
   line-height: 26px;
@@ -671,7 +666,7 @@ select {
     grid-column: 1 / -1;
   }
 
-  .section-heading h1 {
+  .section-heading h2 {
     font-size: 28px;
     line-height: 34px;
   }
@@ -785,7 +780,7 @@ select {
     margin-top: 0;
   }
 
-  .registration-heading h2 {
+  .registration-heading h1 {
     font-size: 22px;
   }
 
@@ -1027,7 +1022,6 @@ select {
 }
 
 /* Integração do formulário administrativo */
-#atualizar-lista { margin-top: 8px; }
 .product-images .image-placeholders { grid-template-columns: minmax(0, 1fr); }
 .product-images .image-placeholders li { min-height: 100px; padding: 8px; }
 #previa-imagem { width: 100%; max-height: 220px; object-fit: contain; }
@@ -1035,3 +1029,29 @@ select {
 .product-card h3 { overflow-wrap: anywhere; }
 .product-card__details { flex-wrap: wrap; }
 [hidden] { display: none !important; }
+
+/* Cadastro primeiro; catálogo administrativo em grade responsiva. */
+.admin-main { display: block; max-width: 1200px; }
+.product-registration { margin-top: 0; }
+.product-management { display: block; margin-top: 42px; }
+.product-management .catalog-filters { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 180px); gap: 12px; align-items: center; }
+.product-management .catalog-search { grid-column: auto; width: 100%; margin: 0; }
+.product-management .category-filter { width: 100%; margin: 0; }
+.product-management .new-product-link { display: inline-flex; width: auto; margin-top: 12px; }
+.product-management .catalog-statistics { margin-top: 16px; }
+.product-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; list-style: none; padding: 0; }
+.product-list > li { min-width: 0; display: flex; }
+.product-card { width: 100%; display: flex; flex-direction: column; border-color: #d7d7d7; border-radius: 8px; }
+.product-card__image { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.product-card__content { display: flex; flex: 1; flex-direction: column; gap: 6px; padding: 10px; min-width: 0; }
+.product-card h3 { font-size: 14px; line-height: 1.25; }
+.product-card__details { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.product-card__price { font-size: 15px; white-space: normal; }
+.product-card__stock { font-size: 12px; }
+.product-card__actions { margin-top: auto; padding-top: 8px; gap: 6px; }
+.product-card__actions .button { min-width: 0; min-height: 34px; padding: 5px 2px; font-size: 12px; }
+.product-card__actions .editar-produto { background: #C6FF00; color: #111; }
+.product-card__actions .excluir-produto:hover:not(:disabled) { border-color: #a12626; color: #a12626; }
+@media (max-width: 359px) { .product-management .catalog-filters { grid-template-columns: 1fr; } }
+@media (min-width: 768px) { .product-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; } }
+@media (min-width: 1024px) { .product-list { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; } .product-card__content { padding: 14px; } .product-card h3 { font-size: 18px; } .product-card__actions .button { font-size: 14px; } }

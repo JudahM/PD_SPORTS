@@ -655,3 +655,7 @@ button:disabled { opacity: .55; cursor: not-allowed; }
 #contador-resultados { margin: 0 0 12px; font-size: 13px; color: #666; }
 .filtros-catalogo :focus-visible { outline: 2px solid #111; outline-offset: 2px; }
 @media (min-width: 768px) { .filtros-catalogo { grid-template-columns: minmax(0, 240px) minmax(0, 200px) auto; justify-content: start; } #limpar-filtros { grid-column: auto; } }
+
+/* Destaque somente no botão de carrinho do card. */
+.card-produto .btn-carrinho { transition: background-color .18s ease; }
+.card-produto .btn-carrinho:not(:disabled):is(:hover, :focus-visible) { background-color: #C6FF00; filter: none; }
